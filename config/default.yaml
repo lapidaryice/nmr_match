@@ -3,10 +3,10 @@ processing:
   zero_fill: 65536
   window:
     function: em               # none | em | gm | sine | sine2
-    em_lb_hz: 0.3
+    em_lb_hz: 0.1
     gm_gf: 0.0
   phase:
-    method: peak_minima        # none | magnitude | peak_minima | acme
+    method: none               # none | magnitude | peak_minima | acme
     acme_maxiter: 500
   baseline:
     method: sol_sine           # none | sol_sine | median | constant

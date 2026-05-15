@@ -28,7 +28,8 @@ class ProcessingPipeline:
         logger.debug("Starting processing pipeline")
 
         # 1. Apodization
-        fid = apply_window(spectrum.fid, self.config.window)
+        sw_hz = spectrum.params.get("sw_hz", 1.0)
+        fid = apply_window(spectrum.fid, self.config.window, sw_hz)
         logger.debug(f"Applied window: {self.config.window.function}")
 
         # 2. Zero-fill + FFT (returns complex spectrum)
