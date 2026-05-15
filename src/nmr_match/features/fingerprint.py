@@ -2,6 +2,8 @@
 
 import logging
 
+from dataclasses import replace
+
 import numpy as np
 
 from ..models.spectrum import Spectrum
@@ -34,15 +36,26 @@ class FeatureExtractor:
         ppm = spectrum.ppm_scale
         obs_freq = spectrum.params.get("obs_freq_mhz", 400.0)
 
-        # 1. Peak picking
-        peak_indices, peak_props = pick_peaks(
-            spec, ppm, obs_freq, self.config.peak_picking
-        )
+        # 1. Peak picking — retry with lower threshold if no peaks found
+        pp_cfg = self.config.peak_picking
+        peak_indices, peak_props = pick_peaks(spec, ppm, obs_freq, pp_cfg)
         n_found = len(peak_indices)
-        logger.debug(f"Found {n_found} peaks")
+
+        if n_found == 0:
+            # Retry with 10x lower height threshold for weak spectra
+            from dataclasses import replace
+            pp_relaxed = replace(
+                pp_cfg,
+                height_fraction=pp_cfg.height_fraction * 0.1,
+                prominence_fraction=pp_cfg.prominence_fraction * 0.1,
+            )
+            peak_indices, peak_props = pick_peaks(spec, ppm, obs_freq, pp_relaxed)
+            n_found = len(peak_indices)
 
         if n_found == 0:
             raise ExtractionError("No peaks detected in spectrum")
+        elif n_found < len(peak_indices):
+            logger.debug(f"Found {n_found} peaks (after retry with relaxed threshold)")
 
         # 2. Integration
         areas, left_bounds, right_bounds, fwhm_vals = integrate_peaks(
