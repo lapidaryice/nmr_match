@@ -15,7 +15,7 @@ processing:
   referencing:
     method: solvent            # none | tms | solvent | manual
     solvent: CDCl3
-    tms_search_window_ppm: 1.0
+    tms_search_window_ppm: 3.0
     manual_shift_ppm: 0.0
 
 # ── Feature extraction ──

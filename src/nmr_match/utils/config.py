@@ -70,7 +70,7 @@ class BaselineConfig:
 class ReferencingConfig:
     method: str = "solvent"
     solvent: str = "CDCl3"
-    tms_search_window_ppm: float = 1.0
+    tms_search_window_ppm: float = 3.0
     manual_shift_ppm: float = 0.0
 
 
