@@ -16,7 +16,7 @@ from nmr_match.models.match_result import MatchResult, PeakAssignment
 from nmr_match.utils.config import AppConfig
 from nmr_match.processing.pipeline import ProcessingPipeline
 from nmr_match.processing.apodization import apply_window
-from nmr_match.processing.transform import fid_to_spectrum, make_ppm_scale
+from nmr_match.processing.transform import fid_to_freq, shift_spectrum, make_ppm_scale
 from nmr_match.features.fingerprint import FeatureExtractor
 from nmr_match.features.peak_picking import pick_peaks
 from nmr_match.features.multiplicity import analyze_multiplicity
@@ -69,7 +69,7 @@ def test_fid_to_spectrum():
     true_peaks = [7.26, 3.50, 1.20]
     fid = _make_synthetic_fid(true_peaks, [1.0, 0.5, 1.5], noise=0.005)
 
-    spec = fid_to_spectrum(fid, target_size=65536)
+    spec = shift_spectrum(fid_to_freq(fid, target_size=65536))
     ppm = make_ppm_scale(6000, 400.0, len(spec))
 
     # Find peaks

@@ -1,17 +1,20 @@
 """Bruker TopSpin format reader (via nmrglue).
 
 Reads either vendor-processed spectra (pdata/1/1r) when available,
-or raw FID data for manual processing.
+or raw FID data for manual processing. Also parses Bruker peak lists
+(peaklist.xml) for TopSpin-level peak data.
 """
 
 import os
 import logging
+import xml.etree.ElementTree as ET
 
 import numpy as np
 import nmrglue as ng
 
 from .base import SpectrumReader
 from ..models.spectrum import Spectrum
+from ..models.peak import Peak
 from .. import FormatError
 
 logger = logging.getLogger(__name__)
@@ -98,6 +101,49 @@ class BrukerReader(SpectrumReader):
 
         # Fall back to raw FID
         return self._read_raw(actual_path)
+
+    def read_peak_list(self, path: str) -> list[Peak] | None:
+        """Read Bruker peaklist.xml from a compound path. Returns None if not found."""
+        exp_path = self.resolve_path(path)
+        proc_path = _find_processed_data(exp_path)
+        if not proc_path:
+            return None
+        xml_path = os.path.join(proc_path, "peaklist.xml")
+        if not os.path.isfile(xml_path):
+            return None
+        try:
+            return self._parse_peaklist_xml(xml_path)
+        except Exception as e:
+            logger.debug(f"Failed to parse peaklist.xml: {e}")
+            return None
+
+    def _parse_peaklist_xml(self, xml_path: str) -> list[Peak]:
+        """Parse Bruker peaklist.xml into Peak objects."""
+        tree = ET.parse(xml_path)
+        root = tree.getroot()
+        peaks = []
+        for plist in root.findall("PeakList1D"):
+            for elem in plist.findall("Peak1D"):
+                f1_str = elem.get("F1", "")
+                intensity_str = elem.get("intensity", "")
+                if not f1_str:
+                    continue
+                try:
+                    shift_ppm = float(f1_str)
+                    height = float(intensity_str) if intensity_str else 0.0
+                except ValueError:
+                    continue
+                peaks.append(Peak(shift_ppm=shift_ppm, height=height))
+        # Remove duplicates (close peaks)
+        if len(peaks) > 1:
+            peaks.sort(key=lambda p: p.shift_ppm, reverse=True)
+            deduped = [peaks[0]]
+            for p in peaks[1:]:
+                if abs(p.shift_ppm - deduped[-1].shift_ppm) > 0.0005:
+                    deduped.append(p)
+            peaks = deduped
+        logger.debug(f"Parsed {len(peaks)} peaks from peaklist.xml")
+        return peaks
 
     def _read_processed(self, proc_path: str, exp_path: str) -> Spectrum:
         """Read Bruker processed spectrum (pdata/1/1r)."""

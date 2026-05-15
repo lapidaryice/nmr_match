@@ -6,10 +6,10 @@ processing:
     em_lb_hz: 0.1
     gm_gf: 0.0
   phase:
-    method: none               # none | magnitude | peak_minima | acme
+    method: peak_minima        # none | magnitude | peak_minima | acme
     acme_maxiter: 500
   baseline:
-    method: median             # none | sol_sine | median | constant
+    method: cbf                # none | cbf | poly | sol_sine | median | constant
     solvent_filter_width: 512
     median_window: 400
   referencing:

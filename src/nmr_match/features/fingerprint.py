@@ -24,8 +24,13 @@ class FeatureExtractor:
     def __init__(self, config: FingerprintConfig):
         self.config = config
 
-    def extract(self, spectrum: Spectrum) -> FeatureVector:
-        """Extract FeatureVector from a processed Spectrum."""
+    def extract(self, spectrum: Spectrum,
+                pre_picked: list[Peak] | None = None) -> FeatureVector:
+        """Extract FeatureVector from a processed Spectrum.
+
+        If pre_picked is provided (e.g. from Bruker peaklist.xml), those
+        peaks are used directly and peak picking is skipped.
+        """
         if spectrum.processed_data is None or spectrum.ppm_scale is None:
             raise ExtractionError("Spectrum has not been processed")
 
@@ -34,10 +39,48 @@ class FeatureExtractor:
         obs_freq = spectrum.params.get("obs_freq_mhz", 400.0)
 
         # For vendor-processed data, apply minimal cleanup
-        # (pipeline is already skipped via is_processed flag)
-        spec = np.clip(spec, 0, None)  # remove negative baseline
+        spec = np.clip(spec, 0, None)
         if spec.max() <= 0:
             raise ExtractionError("No positive signal in spectrum")
+
+        # 0. Use pre-picked peaks if available (Bruker peaklist.xml)
+        if pre_picked:
+            peaks = pre_picked
+            # Look up heights and integrate from the spectrum data
+            from scipy.integrate import trapezoid
+            for p in peaks:
+                idx = np.argmin(np.abs(ppm - p.shift_ppm))
+                if p.height <= 0:
+                    p.height = float(spec[idx])
+                # Simple integration: area from ±FWHM/2 around peak
+                # estimate FWHM from peak width at half height in spectrum
+                half_h = p.height / 2.0
+                # search left
+                left = idx
+                while left > 0 and spec[left] > half_h:
+                    left -= 1
+                # search right
+                right = idx
+                while right < len(spec) - 1 and spec[right] > half_h:
+                    right += 1
+                if right > left:
+                    area = abs(trapezoid(spec[left:right+1], ppm[left:right+1]))
+                    p.area = area
+                    fwhm_pts = right - left
+                    hz_per_pt = abs(ppm[1] - ppm[0]) * obs_freq
+                    p.fwhm_hz = fwhm_pts * hz_per_pt
+                    p.left_bound_ppm = ppm[left]
+                    p.right_bound_ppm = ppm[right]
+            fv = FeatureVector(
+                peaks=peaks,
+                n_peaks=len(peaks),
+                spectral_range=(min(p.shift_ppm for p in peaks),
+                                max(p.shift_ppm for p in peaks)),
+                total_integral=sum(p.area for p in peaks),
+                source_metadata=spectrum.metadata,
+            )
+            logger.info(f"Used {len(peaks)} pre-picked peaks from vendor data")
+            return fv
 
         # 1. Peak picking — retry with lower threshold if no peaks found
         pp_cfg = self.config.peak_picking

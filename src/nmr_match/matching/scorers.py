@@ -50,7 +50,14 @@ def score_intensity_correlation(
     q_areas = np.array([query_peaks[i].area for i in q_idx])
     c_areas = np.array([candidate_peaks[i].area for i in c_idx])
 
-    # Normalize to avoid absolute area differences dominating
+    # If areas are all zero (e.g. from vendor peak lists without integration),
+    # fall back to using peak heights
+    if np.sum(q_areas) <= 0:
+        q_areas = np.array([query_peaks[i].height for i in q_idx])
+    if np.sum(c_areas) <= 0:
+        c_areas = np.array([candidate_peaks[i].height for i in c_idx])
+
+    # Normalize
     if np.sum(q_areas) > 0:
         q_areas = q_areas / np.sum(q_areas)
     if np.sum(c_areas) > 0:
@@ -90,13 +97,15 @@ def score_multiplicity_match(
     for qi, ci in zip(q_idx, c_idx):
         qm = query_peaks[qi].multiplicity
         cm = candidate_peaks[ci].multiplicity
-        if qm == cm and qm.value != "?":
+        if qm == cm:
+            # Same multiplicity (including both UNKNOWN)
             match_score += 1.0
+        elif qm.value == "?" or cm.value == "?":
+            # One side unknown — can't penalize, partial credit
+            match_score += 0.5
         elif qm.value in ("s", "d", "t", "q") and cm.value in ("s", "d", "t", "q"):
-            # Same broad category (simple multiplets)
             match_score += 0.3
         elif qm.value in ("dd", "dt", "td", "ddd") and cm.value in ("dd", "dt", "td", "ddd"):
-            # Complex multiplets
             match_score += 0.3
 
     base = match_score / len(q_idx) if len(q_idx) > 0 else 0.0

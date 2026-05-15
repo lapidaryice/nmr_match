@@ -116,7 +116,17 @@ class LibraryBuilder:
         spectrum = registry.read(str(spec_path))
         spectrum.metadata["name"] = compound_name
 
+        # Try Bruker peaklist.xml for pre-picked peaks (TopSpin quality)
+        pre_picked = None
+        if spectrum.is_processed:
+            try:
+                from ..io.bruker import BrukerReader
+                reader = BrukerReader()
+                pre_picked = reader.read_peak_list(str(spec_path))
+            except Exception:
+                pass
+
         spectrum = self.pipeline.process(spectrum)
-        fv = self.extractor.extract(spectrum)
+        fv = self.extractor.extract(spectrum, pre_picked=pre_picked)
         fv.source_metadata["name"] = compound_name
         return fv

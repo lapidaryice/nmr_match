@@ -22,9 +22,11 @@ class PhaseMethod(str, Enum):
 
 class BaselineMethod(str, Enum):
     NONE = "none"
+    CBF = "cbf"
+    POLY = "poly"
     SOLVENT_SINE = "sol_sine"
-    MEDIAN = "med"
-    CONSTANT = "cbf"
+    MEDIAN = "median"
+    CONSTANT = "constant"
 
 
 class ReferenceMethod(str, Enum):
@@ -61,9 +63,9 @@ class PhaseConfig:
 
 @dataclass
 class BaselineConfig:
-    method: str = "sol_sine"
-    solvent_filter_width: int = 16
-    median_window: int = 200
+    method: str = "cbf"
+    solvent_filter_width: int = 512
+    median_window: int = 400
 
 
 @dataclass

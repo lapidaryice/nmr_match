@@ -25,6 +25,18 @@ DEFAULT_CONFIG = Path(__file__).parent.parent.parent / "config" / "default.yaml"
 DEFAULT_SOLVENTS = Path(__file__).parent.parent.parent / "config" / "solvents.yaml"
 
 
+def _try_extract_features(extractor, spectrum, spec_path=None):
+    """Extract features, preferring Bruker pre-picked peaks if available."""
+    pre_picked = None
+    if spec_path and spectrum.is_processed:
+        try:
+            from .io.bruker import BrukerReader
+            pre_picked = BrukerReader().read_peak_list(str(spec_path))
+        except Exception:
+            pass
+    return extractor.extract(spectrum, pre_picked=pre_picked)
+
+
 def _resolve_config_path(path_str: str) -> Path:
     """Resolve config path, checking current dir and package dir."""
     paths = [
@@ -297,7 +309,7 @@ def process_peaks(ctx, path, fmt, solvent):
     spectrum = pipeline.process(spectrum)
 
     click.echo("Extracting features...")
-    fv = extractor.extract(spectrum)
+    fv = _try_extract_features(extractor, spectrum, path)
 
     # Print peak table
     click.echo()
@@ -362,7 +374,7 @@ def match_cmd(ctx, path, library_path, fmt, top, min_score, output_path,
 
     click.echo("Processing...")
     spectrum = pipeline.process(spectrum)
-    fv = extractor.extract(spectrum)
+    fv = _try_extract_features(extractor, spectrum, path)
     click.echo(f"Extracted: {fv.n_peaks} peaks")
 
     # Match
@@ -447,7 +459,7 @@ def batch_cmd(ctx, input_dir, library_path, output_path, top, min_score, no_prog
         try:
             spectrum = registry.read(str(p))
             spectrum = pipeline.process(spectrum)
-            fv = extractor.extract(spectrum)
+            fv = _try_extract_features(extractor, spectrum, path)
             matches = engine.match(fv, show_progress=False)
             if matches:
                 results.append({
