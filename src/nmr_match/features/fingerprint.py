@@ -25,16 +25,19 @@ class FeatureExtractor:
         self.config = config
 
     def extract(self, spectrum: Spectrum) -> FeatureVector:
-        """Extract FeatureVector from a processed Spectrum.
-
-        Pipeline: peak picking → integration → multiplicity analysis.
-        """
+        """Extract FeatureVector from a processed Spectrum."""
         if spectrum.processed_data is None or spectrum.ppm_scale is None:
             raise ExtractionError("Spectrum has not been processed")
 
-        spec = spectrum.processed_data
+        spec = spectrum.processed_data.astype(np.float64)
         ppm = spectrum.ppm_scale
         obs_freq = spectrum.params.get("obs_freq_mhz", 400.0)
+
+        # For vendor-processed data, apply minimal cleanup
+        # (pipeline is already skipped via is_processed flag)
+        spec = np.clip(spec, 0, None)  # remove negative baseline
+        if spec.max() <= 0:
+            raise ExtractionError("No positive signal in spectrum")
 
         # 1. Peak picking — retry with lower threshold if no peaks found
         pp_cfg = self.config.peak_picking

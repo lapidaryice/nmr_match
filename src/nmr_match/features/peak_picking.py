@@ -4,7 +4,6 @@ import numpy as np
 from scipy.signal import find_peaks
 
 from ..utils.config import PeakPickingConfig
-from ..processing.transform import ppm_to_hz
 
 
 def pick_peaks(
@@ -17,28 +16,37 @@ def pick_peaks(
 
     Args:
         spectrum: Real-valued processed spectrum.
-        ppm_scale: PPM axis corresponding to spectrum.
-        obs_freq_mhz: Observer frequency for Hz/ppm conversion.
+        ppm_scale: PPM axis corresponding to spectrum (high to low).
+        obs_freq_mhz: Observer frequency in MHz.
         config: Peak picking parameters.
 
     Returns:
-        (peak_indices, properties): indices of peaks and their properties
-        (from scipy.signal.find_peaks).
+        (peak_indices, properties): indices of peaks and their properties.
     """
     max_val = np.max(spectrum)
     if max_val <= 0:
         return np.array([], dtype=int), {}
 
+    n_points = len(spectrum)
+    sw_ppm = ppm_scale[0] - ppm_scale[-1]
+    if sw_ppm <= 0:
+        return np.array([], dtype=int), {}
+
+    # Scale factors: convert ppm/Hz config to sample-space units
+    ppm_per_point = sw_ppm / n_points
+    hz_per_point = sw_ppm * obs_freq_mhz / n_points
+
     height = max_val * config.height_fraction
     prominence = max_val * config.prominence_fraction
-    distance = max(1, int(config.distance_ppm * obs_freq_mhz))
+    distance = max(1, int(config.distance_ppm / ppm_per_point))
+    width = max(1, config.min_width_hz / hz_per_point)
 
     peaks, props = find_peaks(
         spectrum,
         height=height,
         prominence=prominence,
         distance=distance,
-        width=config.min_width_hz / obs_freq_mhz * len(spectrum),
+        width=width,
     )
 
     return peaks, props

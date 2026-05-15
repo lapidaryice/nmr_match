@@ -1,6 +1,11 @@
-"""Bruker TopSpin format reader (via nmrglue)."""
+"""Bruker TopSpin format reader (via nmrglue).
+
+Reads either vendor-processed spectra (pdata/1/1r) when available,
+or raw FID data for manual processing.
+"""
 
 import os
+import logging
 
 import numpy as np
 import nmrglue as ng
@@ -9,9 +14,10 @@ from .base import SpectrumReader
 from ..models.spectrum import Spectrum
 from .. import FormatError
 
+logger = logging.getLogger(__name__)
+
 
 def _is_experiment_dir(path: str) -> bool:
-    """Check if path directly contains Bruker experiment files."""
     return os.path.isdir(path) and (
         os.path.isfile(os.path.join(path, "acqu")) or
         os.path.isfile(os.path.join(path, "acqu2"))
@@ -19,11 +25,6 @@ def _is_experiment_dir(path: str) -> bool:
 
 
 def _find_experiment(path: str) -> str | None:
-    """Find a Bruker experiment subdirectory within path.
-
-    Searches one level deep for directories containing acqu/acqu2.
-    Returns the first match (preferring lower experiment numbers).
-    """
     if not os.path.isdir(path):
         return None
     candidates = []
@@ -33,25 +34,40 @@ def _find_experiment(path: str) -> str | None:
             candidates.append(entry)
     if not candidates:
         return None
-    # Prefer numeric experiment names, sorted by number
-    numeric = []
-    for c in candidates:
-        try:
-            numeric.append((int(c), c))
-        except ValueError:
-            pass
+    numeric = [(int(c), c) for c in candidates if c.lstrip("-").isdigit()]
     if numeric:
         numeric.sort()
         return os.path.join(path, numeric[0][1])
     return os.path.join(path, candidates[0])
 
 
+def _find_processed_data(exp_path: str) -> str | None:
+    """Find Bruker processed data directory (pdata/1). Returns path or None."""
+    pdata_dir = os.path.join(exp_path, "pdata")
+    if not os.path.isdir(pdata_dir):
+        return None
+    # Prefer lowest processing number
+    proc_nums = []
+    for entry in os.listdir(pdata_dir):
+        sub = os.path.join(pdata_dir, entry)
+        if os.path.isdir(sub) and os.path.isfile(os.path.join(sub, "1r")):
+            try:
+                proc_nums.append((int(entry), sub))
+            except ValueError:
+                proc_nums.append((9999, sub))
+    if proc_nums:
+        proc_nums.sort()
+        return proc_nums[0][1]
+    return None
+
+
 class BrukerReader(SpectrumReader):
     """Reads Bruker TopSpin directories.
 
-    Supports two layouts:
-      - Direct: path contains acqu/fid (e.g. .../expno/)
-      - Nested: path contains expno/ subdirectories (e.g. compound/10/)
+    Supports two data paths:
+      1. Processed data (pdata/1/1r): already FT'd, phased, referenced.
+         Used directly — no processing pipeline needed.
+      2. Raw FID (fid + acqu): processed through the nmr_match pipeline.
     """
 
     def probe_format(self, path: str) -> bool:
@@ -60,7 +76,6 @@ class BrukerReader(SpectrumReader):
         return _find_experiment(path) is not None
 
     def resolve_path(self, path: str) -> str:
-        """Resolve the actual experiment path from a potentially nested layout."""
         if _is_experiment_dir(path):
             return path
         exp = _find_experiment(path)
@@ -72,30 +87,80 @@ class BrukerReader(SpectrumReader):
 
     def read(self, path: str, **kwargs) -> Spectrum:
         actual_path = self.resolve_path(path)
+
+        # Try processed data first
+        proc_path = _find_processed_data(actual_path)
+        if proc_path:
+            try:
+                return self._read_processed(proc_path, actual_path)
+            except Exception as e:
+                logger.debug(f"Failed to read processed data, falling back to FID: {e}")
+
+        # Fall back to raw FID
+        return self._read_raw(actual_path)
+
+    def _read_processed(self, proc_path: str, exp_path: str) -> Spectrum:
+        """Read Bruker processed spectrum (pdata/1/1r)."""
+        dic, data = ng.bruker.read_pdata(proc_path)
+        procs = dic.get("procs", {})
+        acqus = dic.get("acqus", {})
+
+        obs_freq = float(procs.get("SF", acqus.get("SFO1", 400.13)))
+        sw_hz = float(procs.get("SW_p", acqus.get("SW_h", 8012.82)))
+        si = int(procs.get("SI", len(data)))
+        offset_ppm = float(procs.get("OFFSET", sw_hz / obs_freq / 2))
+
+        # Build ppm scale: ppm[i] = OFFSET - i * (SW_p / SF) / (SI - 1)
+        sw_ppm = sw_hz / obs_freq
+        ppm_scale = np.linspace(offset_ppm, offset_ppm - sw_ppm, si)
+
+        params = {
+            "sw_hz": sw_hz,
+            "obs_freq_mhz": obs_freq,
+            "solvent": acqus.get("SOLVENT", "unknown"),
+            "pulseprogram": acqus.get("PULPROG", "unknown"),
+            "label": acqus.get("NUC1", "1H"),
+            "source": "processed",
+        }
+
+        logger.debug(f"Read processed spectrum: {si} pts, "
+                     f"ppm range [{ppm_scale[0]:.1f}, {ppm_scale[-1]:.1f}]")
+
+        return Spectrum(
+            fid=np.array([]),
+            params=params,
+            metadata={"path": exp_path, "format": "bruker", "proc_path": proc_path},
+            ppm_scale=ppm_scale,
+            processed_data=data,
+            is_processed=True,
+        )
+
+    def _read_raw(self, exp_path: str) -> Spectrum:
+        """Read raw Bruker FID for manual processing."""
         try:
-            dic, data = ng.bruker.read(actual_path, read_acqus=True, read_procs=True)
+            dic, data = ng.bruker.read(exp_path, read_acqus=True, read_procs=True)
         except Exception as e:
-            raise FormatError(f"Failed to read Bruker data from {actual_path}: {e}") from e
+            raise FormatError(f"Failed to read Bruker data from {exp_path}: {e}") from e
 
         udic = ng.bruker.guess_udic(dic, data)
         params = self._extract_params(udic, dic)
+        params["source"] = "raw"
+
         return Spectrum(
             fid=data,
             params=params,
-            metadata={"path": actual_path, "format": "bruker"},
+            metadata={"path": exp_path, "format": "bruker"},
+            is_processed=False,
         )
 
     def _extract_params(self, udic: dict, dic: dict) -> dict:
-        """Extract essential acquisition parameters from nmrglue dictionaries."""
         params = {}
-        # nmrglue udic is a dict with integer keys for each dimension
         ud0 = None
         if isinstance(udic, list):
             ud0 = udic[0] if len(udic) > 0 else {}
         elif isinstance(udic, dict):
             ud0 = udic.get(0, {})
             if not ud0:
-                # Try to find first integer key
                 for k in sorted(udic.keys()):
                     if isinstance(k, int):
                         ud0 = udic[k]
@@ -110,8 +175,6 @@ class BrukerReader(SpectrumReader):
         params["label"] = ud0.get("label", "1H")
 
         acqu = dic.get("acqus", {})
-
-        # Use SFO1 for more precise observer frequency if available
         sfo1 = acqu.get("SFO1", 0)
         if sfo1 and sfo1 > 0:
             params["obs_freq_mhz"] = float(sfo1)

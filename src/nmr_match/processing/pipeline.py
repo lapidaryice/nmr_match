@@ -23,8 +23,13 @@ class ProcessingPipeline:
     def process(self, spectrum: Spectrum) -> Spectrum:
         """Run the full processing pipeline on a raw Spectrum.
 
-        Pipeline: apodize → zero-fill + FFT → phase → baseline → reference.
+        If the spectrum is already processed (e.g. from Bruker pdata),
+        this step is skipped.
         """
+        if spectrum.is_processed:
+            logger.debug("Spectrum already processed by vendor, skipping pipeline")
+            return spectrum
+
         logger.debug("Starting processing pipeline")
 
         # 1. Apodization

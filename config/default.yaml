@@ -21,8 +21,8 @@ processing:
 # ── Feature extraction ──
 features:
   peak_picking:
-    height_fraction: 0.005
-    prominence_fraction: 0.002
+    height_fraction: 0.001
+    prominence_fraction: 0.0005
     distance_ppm: 0.005
     min_width_hz: 0.3
   integration:
