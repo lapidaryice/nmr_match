@@ -1,0 +1,122 @@
+"""Library builder: batch-process standards into feature cache."""
+
+from dataclasses import dataclass
+from pathlib import Path
+import logging
+import traceback
+from concurrent.futures import ProcessPoolExecutor, as_completed
+
+from ..io.registry import ReaderRegistry, registry
+from ..io.bruker import BrukerReader
+from ..processing.pipeline import ProcessingPipeline
+from ..features.fingerprint import FeatureExtractor
+from ..models.feature_vector import FeatureVector
+from ..utils.config import AppConfig
+from ..utils.progress import create_progress
+from .store import LibraryStore, LibraryStoreConfig
+
+logger = logging.getLogger(__name__)
+
+
+@dataclass
+class LibraryBuildConfig:
+    standards_dir: Path
+    library_path: Path
+    compound_name_from: str = "dirname"
+    resume: bool = True
+
+
+class LibraryBuilder:
+    """Batch-processes all standard spectra and builds the library HDF5 file."""
+
+    def __init__(
+        self,
+        build_config: LibraryBuildConfig,
+        store: LibraryStore,
+        pipeline: ProcessingPipeline,
+        extractor: FeatureExtractor,
+    ):
+        self.build_config = build_config
+        self.store = store
+        self.pipeline = pipeline
+        self.extractor = extractor
+
+    def build(self, progress: bool = True) -> dict:
+        """Build the library from standard spectra.
+
+        Returns:
+            Dict with keys: succeeded, failed, errors.
+        """
+        standards_dir = self.build_config.standards_dir
+        if not standards_dir.is_dir():
+            raise FileNotFoundError(f"Standards directory not found: {standards_dir}")
+
+        # Register Bruker reader if not already registered
+        if not any(isinstance(r, BrukerReader) for r in registry._readers):
+            registry.register_reader(BrukerReader())
+
+        # Discover standard directories (each subdirectory = one compound)
+        entries = [
+            d for d in standards_dir.iterdir()
+            if d.is_dir() and not d.name.startswith(".")
+        ]
+        if not entries:
+            raise ValueError(f"No standard spectra found in {standards_dir}")
+
+        logger.info(f"Found {len(entries)} potential standard spectra")
+
+        succeeded = 0
+        failed = 0
+        errors: list[dict] = []
+
+        # Process sequentially for now (HDF5 writes must be serial)
+        it = create_progress(entries, desc="Building library", disable=not progress)
+        for entry_path in it:
+            compound_name = self._get_compound_name(entry_path)
+            entry_id = compound_name.lower().replace(" ", "_")
+
+            # Skip existing if resuming
+            if self.build_config.resume and entry_id in self.store.entry_ids():
+                logger.debug(f"Skipping existing: {entry_id}")
+                succeeded += 1
+                continue
+
+            try:
+                fv = self._process_one(entry_path, compound_name)
+                if fv is None:
+                    raise ValueError("Feature extraction returned None")
+
+                self.store.write_entry(entry_id, fv)
+                succeeded += 1
+
+            except Exception as e:
+                failed += 1
+                err_info = {
+                    "compound": compound_name,
+                    "path": str(entry_path),
+                    "error": str(e),
+                    "traceback": traceback.format_exc(),
+                }
+                errors.append(err_info)
+                logger.warning(f"Failed to process {compound_name}: {e}")
+
+        self.store.file.flush()
+        result = {"succeeded": succeeded, "failed": failed, "errors": errors}
+        logger.info(f"Library build complete: {succeeded} OK, {failed} failed")
+        return result
+
+    def _get_compound_name(self, path: Path) -> str:
+        """Extract compound name from directory path."""
+        if self.build_config.compound_name_from == "dirname":
+            return path.name
+        return path.name
+
+    def _process_one(self, spec_path: Path, compound_name: str) -> FeatureVector | None:
+        """Process a single standard spectrum end-to-end."""
+        spectrum = registry.read(str(spec_path))
+        spectrum.metadata["name"] = compound_name
+
+        spectrum = self.pipeline.process(spectrum)
+        fv = self.extractor.extract(spectrum)
+        fv.source_metadata["name"] = compound_name
+        return fv

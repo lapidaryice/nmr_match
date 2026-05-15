@@ -1,0 +1,58 @@
+# Common NMR solvent residual peaks for auto-referencing.
+# Values from: Organometallics 2010, 29, 2176-2179
+# Format: h1_shift (ppm), c13_shift (ppm), multiplicity
+# Aliases included for common Bruker/BioPack solvent naming conventions.
+
+solvents:
+  CDCl3:
+    h1_shift: 7.26
+    c13_shift: 77.16
+    multiplicity: s
+  Chloroform-d:
+    h1_shift: 7.26
+    c13_shift: 77.16
+    multiplicity: s
+  DMSO:
+    h1_shift: 2.50
+    c13_shift: 39.52
+    multiplicity: quintet
+  DMSO-d6:
+    h1_shift: 2.50
+    c13_shift: 39.52
+    multiplicity: quintet
+  Acetone:
+    h1_shift: 2.05
+    c13_shift: 29.84
+    multiplicity: quintet
+  Acetone-d6:
+    h1_shift: 2.05
+    c13_shift: 29.84
+    multiplicity: quintet
+  C6D6:
+    h1_shift: 7.16
+    c13_shift: 128.06
+    multiplicity: s
+  D2O:
+    h1_shift: 4.79
+    c13_shift: null
+    multiplicity: s
+  CD3OD:
+    h1_shift: 3.31
+    c13_shift: 49.00
+    multiplicity: quintet
+  CD3CN:
+    h1_shift: 1.94
+    c13_shift: 1.32
+    multiplicity: quintet
+  THF-d8:
+    h1_shift: 1.72
+    c13_shift: 25.31
+    multiplicity: s
+  Toluene-d8:
+    h1_shift: 2.08
+    c13_shift: 20.43
+    multiplicity: quintet
+  Pyridine-d5:
+    h1_shift: 7.22
+    c13_shift: 123.87
+    multiplicity: s

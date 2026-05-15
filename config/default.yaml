@@ -1,0 +1,71 @@
+# ── Processing parameters ──
+processing:
+  zero_fill: 65536
+  window:
+    function: em               # none | em | gm | sine | sine2
+    em_lb_hz: 0.3
+    gm_gf: 0.0
+  phase:
+    method: magnitude           # none | magnitude | acme
+    acme_maxiter: 500
+  baseline:
+    method: sol_sine           # none | sol_sine | median | constant
+    solvent_filter_width: 16
+    median_window: 200
+  referencing:
+    method: solvent            # none | tms | solvent | manual
+    solvent: CDCl3
+    tms_search_window_ppm: 1.0
+    manual_shift_ppm: 0.0
+
+# ── Feature extraction ──
+features:
+  peak_picking:
+    height_fraction: 0.001
+    prominence_fraction: 0.0005
+    distance_ppm: 0.02
+    min_width_hz: 0.3
+  integration:
+    rel_height: 0.5
+    normalize: true
+  multiplicity:
+    cluster_distance_hz: 2.0
+    j_tolerance_hz: 0.3
+    min_peak_ratio: 0.05
+
+# ── Matching parameters ──
+matching:
+  prefilter:
+    peak_count_tolerance: 0.5
+    range_overlap_min: 0.3
+    max_candidates: 50
+  shift:
+    tolerance_ppm: 0.03
+    weight: 0.40
+  intensity:
+    weight: 0.25
+    method: pearson            # pearson | spearman | cosine
+  multiplicity:
+    weight: 0.20
+    exact_match_bonus: 0.10
+  coupling:
+    weight: 0.15
+    tolerance_hz: 0.5
+  composite:
+    unmatched_peak_penalty: 0.02
+    min_score: 0.30
+    max_results: 10
+
+# ── Library build settings ──
+library:
+  standards_dir: ./data/standards
+  output_path: ./data/library/standards.h5
+  compound_name_from: dirname  # dirname | metadata_file | manual
+  parallel_workers: 4
+  resume: true
+
+# ── Output ──
+output:
+  format: table                # table | json | csv
+  show_assignments: false
+  show_sub_scores: true
