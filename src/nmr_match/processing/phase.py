@@ -1,8 +1,4 @@
-"""Phase correction for NMR spectra.
-
-Supports magnitude mode (default, no phasing needed) and ACME-based
-automatic phase correction when nmrglue's proc_autophase is available.
-"""
+"""Phase correction for NMR spectra using nmrglue's ACME algorithm."""
 
 import numpy as np
 
@@ -10,26 +6,32 @@ from ..utils.config import PhaseConfig
 
 
 def correct_phase(spec_complex: np.ndarray, config: PhaseConfig) -> np.ndarray:
-    """Apply phase correction to a complex frequency-domain spectrum.
+    """Apply automatic phase correction to a complex frequency-domain spectrum.
 
-    Returns a real-valued, phase-corrected spectrum.
+    Uses nmrglue's ACME algorithm for zero- and first-order phase correction.
+    Falls back to magnitude mode if ACME is unavailable or fails.
+
+    Args:
+        spec_complex: Complex frequency-domain spectrum (after fftshift).
+        config: Phase correction parameters.
+
+    Returns:
+        Real-valued, phase-corrected spectrum.
     """
     if config.method == "none":
         return spec_complex.real
 
-    # Default: magnitude mode (robust, no phasing artifacts)
     if config.method == "magnitude":
         return np.abs(spec_complex)
 
-    # Try ACME if requested
-    if config.method == "acme":
-        try:
-            import nmrglue.proc_autophase as ap
-            result = ap.autops(spec_complex.real, "acme", maxiter=config.acme_maxiter)
-            if result is not None and np.any(result != 0):
-                return result
-        except (ImportError, ModuleNotFoundError, Exception):
-            pass
+    # Use nmrglue's automatic phase correction (peak_minima or acme)
+    method_name = config.method if config.method in ("acme", "peak_minima") else "peak_minima"
+    try:
+        from nmrglue.process.proc_autophase import autops
+        result = autops(spec_complex.real, method_name, maxiter=config.acme_maxiter)
+        if result is not None and np.any(result != 0):
+            return result
+    except Exception:
+        pass
 
-    # Fallback: magnitude mode
     return np.abs(spec_complex)

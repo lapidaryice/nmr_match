@@ -15,16 +15,9 @@ def reference_spectrum(
 ) -> tuple[np.ndarray, np.ndarray]:
     """Apply chemical shift referencing by shifting the ppm scale.
 
-    Args:
-        spectrum: Real-valued frequency-domain spectrum.
-        ppm_scale: Current ppm axis (may be uncalibrated).
-        obs_freq_mhz: Observer frequency in MHz.
-        config: Referencing parameters.
-        solvent_shifts: Dict of solvent name -> shift data.
-
-    Returns:
-        (spectrum, referenced_ppm_scale): The spectrum data is unchanged,
-        but the ppm axis is shifted to match the reference.
+    The spectrum data is unchanged; only the ppm axis is shifted.
+    When the solvent peak cannot be confidently identified (e.g. due to
+    solvent suppression), no shift is applied.
     """
     if config.method == "none":
         return spectrum, ppm_scale
@@ -45,7 +38,7 @@ def reference_spectrum(
     if target_ppm is None:
         return spectrum, ppm_scale
 
-    # Find the reference peak closest to the expected position
+    # Search window around expected solvent position
     width_ppm = config.tms_search_window_ppm
     ref_mask = (ppm_scale > target_ppm - width_ppm) & (ppm_scale < target_ppm + width_ppm)
     if not np.any(ref_mask):
@@ -55,12 +48,26 @@ def reference_spectrum(
     ref_region[~ref_mask] = 0
     ref_region[ref_region < 0] = 0
 
-    peaks, props = find_peaks(ref_region, height=np.max(ref_region) * 0.1)
+    region_max = np.max(ref_region)
+    overall_max = np.max(spectrum)
+    if overall_max <= 0 or region_max <= 0:
+        return spectrum, ppm_scale
+
+    # Only reference if solvent peak is at least 5% of overall max,
+    # avoiding spurious matches to noise when solvent is suppressed
+    if region_max < overall_max * 0.05:
+        return spectrum, ppm_scale
+
+    peaks, props = find_peaks(ref_region, height=region_max * 0.1)
     if len(peaks) == 0:
         return spectrum, ppm_scale
 
     best_peak = peaks[np.argmax(props["peak_heights"])]
     found_ppm = ppm_scale[best_peak]
     offset = target_ppm - found_ppm
+
+    # Sanity check: don't shift more than 3 ppm
+    if abs(offset) > 3.0:
+        return spectrum, ppm_scale
 
     return spectrum, ppm_scale + offset

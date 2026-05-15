@@ -16,6 +16,7 @@ class WindowFunction(str, Enum):
 class PhaseMethod(str, Enum):
     NONE = "none"
     MAGNITUDE = "magnitude"
+    PEAK_MINIMA = "peak_minima"
     ACME = "acme"
 
 
@@ -54,7 +55,7 @@ class WindowConfig:
 
 @dataclass
 class PhaseConfig:
-    method: str = "acme"
+    method: str = "peak_minima"
     acme_maxiter: int = 500
 
 
