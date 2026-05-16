@@ -39,20 +39,23 @@ matching:
     peak_count_tolerance: 0.5
     range_overlap_min: 0.3
     max_candidates: 50
+  solvent:
+    weight: 0.10
+    same_bonus: 1.0
+    compatible_bonus: 0.5
   shift:
     tolerance_ppm: 0.03
-    weight: 0.40
+    weight: 0.30
   intensity:
     weight: 0.25
     method: pearson            # pearson | spearman | cosine
   multiplicity:
-    weight: 0.20
+    weight: 0.15
     exact_match_bonus: 0.10
   coupling:
-    weight: 0.15
+    weight: 0.20
     tolerance_hz: 0.5
   composite:
-    unmatched_peak_penalty: 0.02
     min_score: 0.30
     max_results: 10
 

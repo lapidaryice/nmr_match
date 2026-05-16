@@ -34,7 +34,9 @@ def _try_extract_features(extractor, spectrum, spec_path=None):
             pre_picked = BrukerReader().read_peak_list(str(spec_path))
         except Exception:
             pass
-    return extractor.extract(spectrum, pre_picked=pre_picked)
+    fv = extractor.extract(spectrum, pre_picked=pre_picked)
+    fv.source_metadata["solvent"] = spectrum.params.get("solvent", "")
+    return fv
 
 
 def _resolve_config_path(path_str: str) -> Path:
@@ -68,19 +70,22 @@ def _resolve_solvents_path(config_base: Path) -> Path:
 def _format_table(results) -> str:
     """Format match results as a human-readable table."""
     lines = []
-    header = f"{'Rank':<5} {'Score':<8} {'Name':<30} {'Peaks':<8} {'Shift':<8} {'Int':<8} {'Mult':<8} {'J':<8}"
+    header = (f"{'Rank':<5} {'Score':<8} {'Name':<28} "
+              f"{'Match':<7} {'Solv':<6} {'Shift':<7} {'Area':<7} {'Mult':<7} {'J':<7}")
     lines.append(header)
     lines.append("-" * len(header))
     for r in results:
         sub = r.sub_scores
+        missed = r.candidate_metadata.get("n_missed", 0)
         lines.append(
             f"{r.rank:<5} {r.composite_score:<8.4f} "
-            f"{r.compound_name[:28]:<30} "
-            f"{r.matched_peaks}/{r.total_query_peaks:<7} "
-            f"{sub.get('shift', 0):<8.4f} "
-            f"{sub.get('intensity', 0):<8.4f} "
-            f"{sub.get('multiplicity', 0):<8.4f} "
-            f"{sub.get('coupling', 0):<8.4f}"
+            f"{r.compound_name[:26]:<28} "
+            f"{r.matched_peaks}/{r.total_candidate_peaks:<6} "
+            f"{sub.get('solvent', 0):<6.2f} "
+            f"{sub.get('shift', 0):<7.3f} "
+            f"{sub.get('intensity', 0):<7.3f} "
+            f"{sub.get('multiplicity', 0):<7.3f} "
+            f"{sub.get('coupling', 0):<7.3f}"
         )
     return "\n".join(lines)
 

@@ -96,6 +96,7 @@ class LibraryStore:
 
         # Extract metadata from feature vector
         meta = fv.source_metadata
+        grp.attrs["solvent"] = fv.source_metadata.get("solvent", meta.get("solvent", ""))
         grp.attrs["source_path"] = meta.get("path", "")
         grp.attrs["format"] = meta.get("format", "")
 
@@ -188,6 +189,7 @@ class LibraryStore:
             total_integral=total_integral,
             source_metadata={
                 "name": grp.attrs["name"],
+                "solvent": grp.attrs.get("solvent", ""),
                 "path": grp.attrs.get("source_path", ""),
                 "format": grp.attrs.get("format", ""),
             },
@@ -199,6 +201,7 @@ class LibraryStore:
         return {
             "entry_id": entry_id,
             "name": grp.attrs["name"],
+            "solvent": grp.attrs.get("solvent", ""),
             "n_peaks": grp.attrs["n_peaks"],
             "spectral_range_ppm": tuple(grp.attrs["spectral_range_ppm"]),
             "total_integral": grp.attrs.get("total_integral", 0.0),

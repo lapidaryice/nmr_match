@@ -121,9 +121,16 @@ class PrefilterConfig:
 
 
 @dataclass
+class SolventMatchConfig:
+    weight: float = 0.10
+    same_bonus: float = 1.0
+    compatible_bonus: float = 0.5
+
+
+@dataclass
 class ShiftMatchConfig:
     tolerance_ppm: float = 0.03
-    weight: float = 0.40
+    weight: float = 0.30
 
 
 @dataclass
@@ -134,19 +141,18 @@ class IntensityMatchConfig:
 
 @dataclass
 class MultiplicityMatchConfig:
-    weight: float = 0.20
+    weight: float = 0.15
     exact_match_bonus: float = 0.10
 
 
 @dataclass
 class CouplingMatchConfig:
-    weight: float = 0.15
+    weight: float = 0.20
     tolerance_hz: float = 0.5
 
 
 @dataclass
 class CompositeConfig:
-    unmatched_peak_penalty: float = 0.02
     min_score: float = 0.30
     max_results: int = 10
 
@@ -154,6 +160,7 @@ class CompositeConfig:
 @dataclass
 class MatchingConfig:
     prefilter: PrefilterConfig = field(default_factory=PrefilterConfig)
+    solvent: SolventMatchConfig = field(default_factory=SolventMatchConfig)
     shift: ShiftMatchConfig = field(default_factory=ShiftMatchConfig)
     intensity: IntensityMatchConfig = field(default_factory=IntensityMatchConfig)
     multiplicity: MultiplicityMatchConfig = field(default_factory=MultiplicityMatchConfig)

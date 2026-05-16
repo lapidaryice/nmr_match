@@ -1,4 +1,10 @@
-"""Weighted composite scoring."""
+"""Weighted composite scoring — main component matching.
+
+Scoring philosophy: "Does the standard (candidate) appear in the sample (query)?"
+- Extra peaks in the query (impurities) do NOT reduce the score.
+- Score is normalized by candidate peak count (the standard).
+- Solvent type is a matching bonus.
+"""
 
 import logging
 
@@ -9,6 +15,7 @@ from ..models.feature_vector import FeatureVector
 from ..utils.config import MatchingConfig
 from .assignment import HungarianAssigner
 from .scorers import (
+    score_solvent_match,
     score_shift_match,
     score_intensity_correlation,
     score_multiplicity_match,
@@ -19,7 +26,7 @@ logger = logging.getLogger(__name__)
 
 
 class CompositeScorer:
-    """Computes weighted composite similarity score."""
+    """Computes weighted composite similarity score for main component matching."""
 
     def __init__(self, config: MatchingConfig):
         self.config = config
@@ -28,21 +35,26 @@ class CompositeScorer:
     def score(self, query: FeatureVector, candidate: FeatureVector) -> dict:
         """Compute all dimension scores and the composite score.
 
-        Returns a dict with:
-            composite: float [0,1]
-            shift, intensity, multiplicity, coupling: float [0,1]
-            matched_peaks: int
-            n_unmatched: int
-            assignments: list of (q_idx, c_idx, delta_ppm, mult_match)
+        The composite score represents how well the standard (candidate)
+        matches the main component in the sample (query). Impurity peaks
+        in the query do not penalize the score.
         """
         cfg = self.config
 
-        # 1. Peak assignment
-        q_idx, c_idx, _, n_unmatched = self.assigner.assign(
+        # 1. Peak assignment (Hungarian algorithm)
+        q_idx, c_idx, _, _ = self.assigner.assign(
             query.peaks, candidate.peaks
         )
 
-        # 2. Dimension scores
+        # 2. Solvent match
+        q_solvent = query.source_metadata.get("solvent", "")
+        c_solvent = candidate.source_metadata.get("solvent", "")
+        solvent_s = score_solvent_match(
+            q_solvent, c_solvent,
+            cfg.solvent.same_bonus, cfg.solvent.compatible_bonus
+        )
+
+        # 3. Dimension scores (all normalized by candidate = standard)
         shift_s = score_shift_match(
             query.peaks, candidate.peaks, q_idx, c_idx, cfg.shift.tolerance_ppm
         )
@@ -56,17 +68,15 @@ class CompositeScorer:
             query.peaks, candidate.peaks, q_idx, c_idx, cfg.coupling.tolerance_hz
         )
 
-        # 3. Weighted composite
+        # 4. Weighted composite — no penalty for unmatched query peaks (impurities)
         composite = (
+            cfg.solvent.weight * solvent_s +
             cfg.shift.weight * shift_s +
             cfg.intensity.weight * intensity_s +
             cfg.multiplicity.weight * mult_s +
             cfg.coupling.weight * coupling_s
         )
-
-        # 4. Penalty for unmatched peaks
-        penalty = n_unmatched * cfg.composite.unmatched_peak_penalty
-        composite = max(0.0, min(1.0, composite - penalty))
+        composite = max(0.0, min(1.0, composite))
 
         # Build assignment details
         assignments = []
@@ -82,13 +92,20 @@ class CompositeScorer:
                 "multiplicity_match": qm == cm,
             })
 
+        # Count unmatched candidate peaks (standard peaks not found in sample)
+        matched_candidate = len(set(c_idx))
+        n_candidate = len(candidate.peaks)
+        n_missed = n_candidate - matched_candidate
+
         return {
             "composite": round(float(composite), 4),
+            "solvent": round(float(solvent_s), 4),
             "shift": round(float(shift_s), 4),
             "intensity": round(float(intensity_s), 4),
             "multiplicity": round(float(mult_s), 4),
             "coupling": round(float(coupling_s), 4),
             "matched_peaks": len(q_idx),
-            "n_unmatched": n_unmatched,
+            "n_candidate_peaks": n_candidate,
+            "n_missed_standard_peaks": n_missed,
             "assignments": assignments,
         }

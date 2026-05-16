@@ -16,15 +16,6 @@ class ResultRanker:
         raw_scores: dict[str, dict],
         index: LibraryIndex,
     ) -> list[MatchResult]:
-        """Rank and filter match results.
-
-        Args:
-            raw_scores: Dict mapping entry_id -> score dict from CompositeScorer.
-            index: LibraryIndex for name lookups.
-
-        Returns:
-            Sorted list of MatchResult.
-        """
         results = []
         for entry_id, scores in raw_scores.items():
             if scores["composite"] < self.min_score:
@@ -45,6 +36,7 @@ class ResultRanker:
                 compound_name=index.get_name(entry_id),
                 composite_score=scores["composite"],
                 sub_scores={
+                    "solvent": scores.get("solvent", 0),
                     "shift": scores["shift"],
                     "intensity": scores["intensity"],
                     "multiplicity": scores["multiplicity"],
@@ -52,9 +44,13 @@ class ResultRanker:
                 },
                 matched_peaks=scores["matched_peaks"],
                 total_query_peaks=scores.get("n_query", 0),
-                total_candidate_peaks=index.get_peak_count(entry_id),
+                total_candidate_peaks=scores.get("n_candidate_peaks",
+                                                  index.get_peak_count(entry_id)),
                 assignments=assignments,
                 entry_id=entry_id,
+                candidate_metadata={
+                    "n_missed": scores.get("n_missed_standard_peaks", 0),
+                },
             ))
 
         results.sort(key=lambda r: r.composite_score, reverse=True)

@@ -129,4 +129,5 @@ class LibraryBuilder:
         spectrum = self.pipeline.process(spectrum)
         fv = self.extractor.extract(spectrum, pre_picked=pre_picked)
         fv.source_metadata["name"] = compound_name
+        fv.source_metadata["solvent"] = spectrum.params.get("solvent", "")
         return fv
