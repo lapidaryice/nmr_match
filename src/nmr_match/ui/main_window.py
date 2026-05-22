@@ -111,16 +111,25 @@ class MainWindow(QMainWindow):
 
     # ── Config ────────────────────────────────────────────
 
+    def _project_root(self) -> Path:
+        """Find the project root directory."""
+        return Path(__file__).parent.parent.parent.parent
+
     def _load_config(self):
+        root = self._project_root()
         paths = [
             Path("config/default.yaml"),
-            Path(__file__).parent.parent.parent.parent / "config" / "default.yaml",
+            root / "config" / "default.yaml",
         ]
         for p in paths:
             if p.exists():
                 try:
                     self._config = load_config(str(p))
                     self._status_label.setText(f"配置已加载: {p}")
+                    # Set default library path
+                    default_lib = root / "data" / "library"
+                    if default_lib.is_dir():
+                        self._lib_edit.setText(str(default_lib))
                     return
                 except Exception as e:
                     pass
@@ -230,6 +239,8 @@ class MainWindow(QMainWindow):
                 row += 1
             else:
                 for m in matches:
+                    if m.composite_score < 0.80:
+                        continue
                     self._table.insertRow(row)
                     self._table.setItem(row, 0, QTableWidgetItem(str(m.rank)))
 
@@ -255,12 +266,14 @@ class MainWindow(QMainWindow):
                     row += 1
 
         # Count summary
-        matched = sum(1 for e in all_results if e.get("results") and not e.get("error"))
+        matched_hi = sum(1 for e in all_results
+                        if e.get("results") and not e.get("error")
+                        and any(m.composite_score >= 0.80 for m in e["results"]))
         errors = sum(1 for e in all_results if e.get("error"))
-        unmatched = len(all_results) - matched - errors
         self._status_label.setText(
             f"筛查完成 — {len(all_results)} 样品: "
-            f"{matched} 匹配, {unmatched} 无匹配, {errors} 错误"
+            f"{matched_hi} 高置信度匹配 (>=0.80), {errors} 错误"
+            f" | 表格仅显示 >=0.80 的结果"
         )
 
     def _on_error(self, message: str):
