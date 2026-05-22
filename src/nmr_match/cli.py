@@ -330,6 +330,87 @@ def process_peaks(ctx, path, fmt, solvent):
     click.echo(f"\nTotal: {fv.n_peaks} peaks, range: {fv.spectral_range[0]:.2f}-{fv.spectral_range[1]:.2f} ppm")
 
 
+# ── Inspect (debug) ──
+
+@cli.command("inspect")
+@click.argument("path", type=click.Path(exists=True))
+@click.option("--format", "-f", "fmt", type=str, help="Force format: bruker")
+@click.option("--solvent", type=str, help="Override solvent for referencing")
+@click.pass_context
+def inspect_cmd(ctx, path, fmt, solvent):
+    """Inspect a single spectrum — extraction debug tool.
+
+    Reads raw data, extracts features, and outputs a detailed table
+    with chemical shifts, relative peak areas (%), FWHM, multiplicity,
+    and coupling constants.
+    """
+    cfg = ctx.obj["config"]
+    solv_path = _resolve_solvents_path(ctx.obj["config_path"])
+    solvents = load_solvents(solv_path) if solv_path.exists() else {}
+
+    proc_cfg = cfg.processing
+    if solvent:
+        proc_cfg.referencing.solvent = solvent
+
+    pipeline = ProcessingPipeline(proc_cfg, solvents)
+    extractor = FeatureExtractor(cfg.features)
+
+    # Read
+    spectrum = registry.read(str(path), fmt=fmt)
+
+    # Show metadata
+    click.echo("=" * 75)
+    click.echo("SPECTRUM METADATA")
+    click.echo("=" * 75)
+    click.echo(f"  Path:         {path}")
+    click.echo(f"  Format:       {spectrum.metadata.get('format', 'unknown')}")
+    click.echo(f"  Source:       {spectrum.params.get('source', 'unknown')}")
+    click.echo(f"  Solvent:      {spectrum.params.get('solvent', 'unknown')}")
+    click.echo(f"  Obs freq:     {spectrum.params.get('obs_freq_mhz', '?'):.2f} MHz")
+    click.echo(f"  SW:           {spectrum.params.get('sw_hz', '?'):.1f} Hz")
+    click.echo(f"  Pulse prog:   {spectrum.params.get('pulseprogram', '?')}")
+    if spectrum.ppm_scale is not None:
+        click.echo(f"  ppm range:    [{spectrum.ppm_scale[0]:.1f}, {spectrum.ppm_scale[-1]:.1f}]")
+    click.echo()
+
+    # Process
+    spectrum = pipeline.process(spectrum)
+
+    # Extract
+    fv = _try_extract_features(extractor, spectrum, path)
+
+    # Calculate relative areas
+    total_area = sum(p.area for p in fv.peaks)
+    if total_area <= 0:
+        total_area = sum(p.height for p in fv.peaks)
+
+    click.echo("=" * 75)
+    click.echo("EXTRACTED FEATURES")
+    click.echo("=" * 75)
+    click.echo(f"  Total peaks:  {fv.n_peaks}")
+    click.echo(f"  ppm range:    {fv.spectral_range[0]:.2f} - {fv.spectral_range[1]:.2f}")
+    click.echo()
+
+    # Peak table
+    header = (f"{'#':<5} {'Shift(ppm)':<12} {'Rel.Area%':<10} "
+              f"{'FWHM(Hz)':<10} {'Mult':<8} {'J(Hz)'}")
+    click.echo(header)
+    click.echo("-" * len(header))
+
+    for i, p in enumerate(fv.peaks):
+        rel_area = (p.area / total_area * 100) if total_area > 0 else 0
+        if p.area <= 0:
+            rel_area = (p.height / total_area * 100) if total_area > 0 else 0
+        j_str = ", ".join(f"{j:.1f}" for j in p.coupling_constants) if p.coupling_constants else "-"
+        click.echo(
+            f"{i+1:<5} {p.shift_ppm:<12.4f} {rel_area:<10.1f} "
+            f"{p.fwhm_hz:<10.1f} {p.multiplicity.value:<8} {j_str}"
+        )
+
+    click.echo()
+    click.echo(f"Total: {fv.n_peaks} peaks")
+
+
 # ── Matching ──
 
 @cli.command("match")

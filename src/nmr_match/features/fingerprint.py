@@ -48,29 +48,39 @@ class FeatureExtractor:
             peaks = pre_picked
             # Look up heights and integrate from the spectrum data
             from scipy.integrate import trapezoid
+            hz_per_pt = abs(ppm[1] - ppm[0]) * obs_freq
+            max_search_pts = int(50.0 / hz_per_pt)  # ±50 Hz search window
             for p in peaks:
                 idx = np.argmin(np.abs(ppm - p.shift_ppm))
                 if p.height <= 0:
                     p.height = float(spec[idx])
-                # Simple integration: area from ±FWHM/2 around peak
-                # estimate FWHM from peak width at half height in spectrum
+
+                # Search for half-height within limited window
                 half_h = p.height / 2.0
-                # search left
+                half_h = max(half_h, spec[idx] * 0.1)  # minimum meaningful threshold
+
                 left = idx
-                while left > 0 and spec[left] > half_h:
+                for _ in range(max_search_pts):
+                    if left <= 0 or spec[left] < half_h:
+                        break
                     left -= 1
-                # search right
+
                 right = idx
-                while right < len(spec) - 1 and spec[right] > half_h:
+                for _ in range(max_search_pts):
+                    if right >= len(spec) - 1 or spec[right] < half_h:
+                        break
                     right += 1
+
                 if right > left:
                     area = abs(trapezoid(spec[left:right+1], ppm[left:right+1]))
                     p.area = area
-                    fwhm_pts = right - left
-                    hz_per_pt = abs(ppm[1] - ppm[0]) * obs_freq
-                    p.fwhm_hz = fwhm_pts * hz_per_pt
+                    p.fwhm_hz = (right - left) * hz_per_pt
                     p.left_bound_ppm = ppm[left]
                     p.right_bound_ppm = ppm[right]
+            # Run multiplicity and coupling analysis on pre-picked peaks
+            peaks = analyze_multiplicity(
+                peaks, spec, ppm, obs_freq, self.config.multiplicity
+            )
             fv = FeatureVector(
                 peaks=peaks,
                 n_peaks=len(peaks),
