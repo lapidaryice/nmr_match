@@ -86,6 +86,7 @@ class MatchWorker(QThread):
 
                     fv = extractor.extract(spectrum, pre_picked=pre_picked)
                     fv.source_metadata["name"] = sample_path.name
+                    fv.source_metadata["solvent"] = spectrum.params.get("solvent", "")
 
                     # Match with progress
                     def cb(cur, tot):
