@@ -127,8 +127,8 @@ class MainWindow(QMainWindow):
                     self._config = load_config(str(p))
                     self._status_label.setText(f"配置已加载: {p}")
                     # Set default library path
-                    default_lib = root / "data" / "library"
-                    if default_lib.is_dir():
+                    default_lib = root / "data" / "library" / "standards.h5"
+                    if default_lib.exists():
                         self._lib_edit.setText(str(default_lib))
                     return
                 except Exception as e:
@@ -268,23 +268,22 @@ class MainWindow(QMainWindow):
 
         try:
             with open(path, "w", encoding="utf-8-sig", newline="") as f:
-                writer = csv.writer(f)
+                writer = csv.writer(f, quoting=csv.QUOTE_ALL)  # text format
                 writer.writerow(["样品", "排名", "化合物名", "标识符", "得分", "峰数"])
                 for entry in self._results_data:
                     name = entry["sample"]
-                    n_peaks = entry.get("n_peaks", 0)
+                    n_peaks = str(entry.get("n_peaks", 0))
                     matches = entry.get("results", [])
                     if entry.get("error"):
-                        writer.writerow([name, "-", "ERROR", "", entry["error"], n_peaks])
-                    elif not matches:
-                        writer.writerow([name, "-", "无匹配", "", "", n_peaks])
-                    else:
-                        for m in matches:
-                            writer.writerow([
-                                name, m.rank, m.compound_name,
-                                m.compound_name,  # identifier placeholder
-                                f"{m.composite_score:.4f}", n_peaks,
-                            ])
+                        continue  # skip errors
+                    for m in matches:
+                        if m.composite_score < 0.80:
+                            continue
+                        writer.writerow([
+                            name, str(m.rank), m.compound_name,
+                            m.compound_name,
+                            f"{m.composite_score:.4f}", n_peaks,
+                        ])
             QMessageBox.information(self, "导出成功", f"结果已保存到:\n{path}")
         except Exception as e:
             QMessageBox.critical(self, "导出失败", str(e))
