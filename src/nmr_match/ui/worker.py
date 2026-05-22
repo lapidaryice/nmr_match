@@ -74,9 +74,18 @@ class MatchWorker(QThread):
                 try:
                     spectrum = registry.read(str(sample_path))
                     spectrum = pipeline.process(spectrum)
-                    fv = extractor.extract(spectrum)
 
-                    # Attach sample name
+                    # Use Bruker pre-picked peaks for hybrid extraction
+                    pre_picked = None
+                    if spectrum.is_processed:
+                        try:
+                            from ..io.bruker import BrukerReader
+                            reader = BrukerReader()
+                            pre_picked = reader.read_peak_list(str(sample_path))
+                        except Exception:
+                            pass
+
+                    fv = extractor.extract(spectrum, pre_picked=pre_picked)
                     fv.source_metadata["name"] = sample_path.name
 
                     # Match with progress

@@ -22,3 +22,4 @@ data/library/
 # OS
 .DS_Store
 Thumbs.db
+screening_results.csv
