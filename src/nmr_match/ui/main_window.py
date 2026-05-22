@@ -200,13 +200,28 @@ class MainWindow(QMainWindow):
         self._status_label.setText(f"处理样品 {current}/{total}...")
 
     def _on_sample_done(self, name: str, results: list):
-        if results:
-            top = results[0]
-            self._status_label.setText(
-                f"完成: {name} — 最佳匹配: {top.compound_name} (得分 {top.composite_score:.4f})"
-            )
-        else:
-            self._status_label.setText(f"完成: {name} — 无匹配")
+        """Show each matched sample in the table as it completes."""
+        # Only show high-confidence matches
+        hi_matches = [r for r in results if r.composite_score >= 0.80]
+        if not hi_matches:
+            self._status_label.setText(f"完成: {name} — 无高置信度匹配")
+            return
+
+        self._status_label.setText(
+            f"完成: {name} → {hi_matches[0].compound_name} (得分 {hi_matches[0].composite_score:.4f})"
+        )
+
+        for m in hi_matches:
+            row = self._table.rowCount()
+            self._table.insertRow(row)
+            self._table.setItem(row, 0, QTableWidgetItem(str(row + 1)))
+            name_item = QTableWidgetItem(f"{name}  →  {m.compound_name}")
+            self._table.setItem(row, 1, name_item)
+            id_item = QTableWidgetItem(m.compound_name)
+            self._table.setItem(row, 2, id_item)
+            score_item = QTableWidgetItem(f"{m.composite_score:.4f}")
+            score_item.setForeground(Qt.GlobalColor.darkGreen)
+            self._table.setItem(row, 3, score_item)
 
     def _on_finished(self, all_results: list[dict]):
         self._results_data = all_results
@@ -214,66 +229,24 @@ class MainWindow(QMainWindow):
         self._progress.setVisible(False)
         self._export_btn.setEnabled(True)
 
-        # Populate table
-        self._table.setRowCount(0)
-        row = 0
-        for sample_entry in all_results:
-            name = sample_entry["sample"]
-            matches = sample_entry.get("results", [])
-
-            if sample_entry.get("error"):
-                self._table.insertRow(row)
-                self._table.setItem(row, 0, QTableWidgetItem("-"))
-                self._table.setItem(row, 1, QTableWidgetItem(name))
-                self._table.setItem(row, 2, QTableWidgetItem("ERROR"))
-                item = QTableWidgetItem(sample_entry["error"])
-                item.setForeground(Qt.GlobalColor.red)
-                self._table.setItem(row, 3, item)
-                row += 1
-            elif not matches:
-                self._table.insertRow(row)
-                self._table.setItem(row, 0, QTableWidgetItem("-"))
-                self._table.setItem(row, 1, QTableWidgetItem(name))
-                self._table.setItem(row, 2, QTableWidgetItem("-"))
-                self._table.setItem(row, 3, QTableWidgetItem("无匹配"))
-                row += 1
-            else:
-                for m in matches:
-                    if m.composite_score < 0.80:
-                        continue
-                    self._table.insertRow(row)
-                    self._table.setItem(row, 0, QTableWidgetItem(str(m.rank)))
-
-                    # Compound name
-                    name_item = QTableWidgetItem(m.compound_name)
-                    self._table.setItem(row, 1, name_item)
-
-                    # Identifier (use compound name as CAS placeholder)
-                    id_item = QTableWidgetItem(m.compound_name)
-                    self._table.setItem(row, 2, id_item)
-
-                    # Score with color coding
-                    score = m.composite_score
-                    score_item = QTableWidgetItem(f"{score:.4f}")
-                    if score >= 0.80:
-                        score_item.setForeground(Qt.GlobalColor.darkGreen)
-                    elif score >= 0.60:
-                        score_item.setForeground(Qt.GlobalColor.darkYellow)
-                    else:
-                        score_item.setForeground(Qt.GlobalColor.darkRed)
-                    self._table.setItem(row, 3, score_item)
-
-                    row += 1
-
         # Count summary
-        matched_hi = sum(1 for e in all_results
+        hi_matches = sum(1 for e in all_results
                         if e.get("results") and not e.get("error")
                         and any(m.composite_score >= 0.80 for m in e["results"]))
         errors = sum(1 for e in all_results if e.get("error"))
+        unmatched = len(all_results) - hi_matches - errors
+
+        # Log error details
+        error_samples = [e for e in all_results if e.get("error")]
+        if error_samples:
+            for e in error_samples:
+                print(f"ERROR: {e['sample']}: {e['error']}")
+
         self._status_label.setText(
             f"筛查完成 — {len(all_results)} 样品: "
-            f"{matched_hi} 高置信度匹配 (>=0.80), {errors} 错误"
-            f" | 表格仅显示 >=0.80 的结果"
+            f"{hi_matches} 匹配 (>=0.80), "
+            f"{unmatched} 无高置信度匹配, "
+            f"{errors} 错误"
         )
 
     def _on_error(self, message: str):
