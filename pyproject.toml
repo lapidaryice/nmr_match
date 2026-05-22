@@ -26,6 +26,7 @@ dev = [
 
 [project.scripts]
 nmr-match = "nmr_match.cli:cli"
+nmr-match-gui = "nmr_match.ui.main_window:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

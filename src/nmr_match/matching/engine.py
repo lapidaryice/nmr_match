@@ -1,6 +1,7 @@
 """Matching engine: top-level orchestrator for library screening."""
 
 import logging
+from collections.abc import Callable
 
 from ..models.feature_vector import FeatureVector
 from ..models.match_result import MatchResult
@@ -29,15 +30,16 @@ class MatchingEngine:
             config.composite.max_results,
         )
 
-    def match(self, query: FeatureVector, show_progress: bool = True) -> list[MatchResult]:
+    def match(self, query: FeatureVector,
+              show_progress: bool = True,
+              progress_callback: Callable[[int, int], None] | None = None,
+              ) -> list[MatchResult]:
         """Match a query feature vector against the library.
 
         Args:
             query: FeatureVector from the unknown spectrum.
-            show_progress: Whether to show a progress bar.
-
-        Returns:
-            Ranked list of MatchResult (best first).
+            show_progress: Whether to show a tqdm progress bar (CLI mode).
+            progress_callback: Optional callback(current, total) for GUI mode.
         """
         # 1. Pre-filter
         candidates = self.prefilter.filter(query)
@@ -46,22 +48,35 @@ class MatchingEngine:
             return []
 
         logger.info(f"Pre-filter: {len(candidates)} candidates to score")
+        total = len(candidates)
 
         # 2. Score each candidate
         raw_scores: dict[str, dict] = {}
-        it = create_progress(
-            candidates, desc="Scoring candidates", disable=not show_progress
-        )
-        for entry_id in it:
-            try:
-                candidate_fv = self.store.read_entry(entry_id)
-            except Exception as e:
-                logger.warning(f"Failed to read entry {entry_id}: {e}")
-                continue
-
-            score_result = self.scorer.score(query, candidate_fv)
-            score_result["n_query"] = query.n_peaks
-            raw_scores[entry_id] = score_result
+        if progress_callback:
+            for i, entry_id in enumerate(candidates):
+                progress_callback(i, total)
+                try:
+                    candidate_fv = self.store.read_entry(entry_id)
+                except Exception as e:
+                    logger.warning(f"Failed to read entry {entry_id}: {e}")
+                    continue
+                score_result = self.scorer.score(query, candidate_fv)
+                score_result["n_query"] = query.n_peaks
+                raw_scores[entry_id] = score_result
+            progress_callback(total, total)
+        else:
+            it = create_progress(
+                candidates, desc="Scoring candidates", disable=not show_progress
+            )
+            for entry_id in it:
+                try:
+                    candidate_fv = self.store.read_entry(entry_id)
+                except Exception as e:
+                    logger.warning(f"Failed to read entry {entry_id}: {e}")
+                    continue
+                score_result = self.scorer.score(query, candidate_fv)
+                score_result["n_query"] = query.n_peaks
+                raw_scores[entry_id] = score_result
 
         # 3. Rank and filter
         results = self.ranker.rank(raw_scores, self.index)

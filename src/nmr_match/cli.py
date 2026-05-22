@@ -627,5 +627,12 @@ def list_solvents_cmd():
         click.echo(f"{name:<15} {str(h1):<10} {str(c13):<10} {mult}")
 
 
+@cli.command("gui")
+def gui_cmd():
+    """Launch the desktop GUI application."""
+    from .ui.main_window import main as gui_main
+    gui_main()
+
+
 def main():
     cli()
