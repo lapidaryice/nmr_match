@@ -79,9 +79,8 @@ class MatchWorker(QThread):
                     pre_picked = None
                     if spectrum.is_processed:
                         try:
-                            from ..io.bruker import BrukerReader
-                            reader = BrukerReader()
-                            pre_picked = reader.read_peak_list(str(sample_path))
+                            br_reader = BrukerReader()
+                            pre_picked = br_reader.read_peak_list(str(sample_path))
                         except Exception:
                             pass
 
