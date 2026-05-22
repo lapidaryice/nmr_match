@@ -34,9 +34,22 @@ def _try_extract_features(extractor, spectrum, spec_path=None, no_vendor=False):
             pre_picked = BrukerReader().read_peak_list(str(spec_path))
         except Exception:
             pass
-    fv = extractor.extract(spectrum, pre_picked=pre_picked)
-    fv.source_metadata["solvent"] = spectrum.params.get("solvent", "")
-    return fv
+    try:
+        fv = extractor.extract(spectrum, pre_picked=pre_picked)
+        fv.source_metadata["solvent"] = spectrum.params.get("solvent", "")
+        return fv
+    except Exception:
+        # Fallback: retry with Bruker peaks if pure nmr_match failed
+        if no_vendor and spec_path and spectrum.is_processed:
+            try:
+                from .io.bruker import BrukerReader
+                pre_picked = BrukerReader().read_peak_list(str(spec_path))
+                fv = extractor.extract(spectrum, pre_picked=pre_picked)
+                fv.source_metadata["solvent"] = spectrum.params.get("solvent", "")
+                return fv
+            except Exception:
+                pass
+        raise
 
 
 def _resolve_config_path(path_str: str) -> Path:
