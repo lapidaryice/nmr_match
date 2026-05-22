@@ -25,10 +25,10 @@ DEFAULT_CONFIG = Path(__file__).parent.parent.parent / "config" / "default.yaml"
 DEFAULT_SOLVENTS = Path(__file__).parent.parent.parent / "config" / "solvents.yaml"
 
 
-def _try_extract_features(extractor, spectrum, spec_path=None):
+def _try_extract_features(extractor, spectrum, spec_path=None, no_vendor=False):
     """Extract features, preferring Bruker pre-picked peaks if available."""
     pre_picked = None
-    if spec_path and spectrum.is_processed:
+    if spec_path and spectrum.is_processed and not no_vendor:
         try:
             from .io.bruker import BrukerReader
             pre_picked = BrukerReader().read_peak_list(str(spec_path))
@@ -314,7 +314,7 @@ def process_peaks(ctx, path, fmt, solvent):
     spectrum = pipeline.process(spectrum)
 
     click.echo("Extracting features...")
-    fv = _try_extract_features(extractor, spectrum, path)
+    fv = _try_extract_features(extractor, spectrum, path, no_vendor=False)
 
     # Print peak table
     click.echo()
@@ -336,8 +336,10 @@ def process_peaks(ctx, path, fmt, solvent):
 @click.argument("path", type=click.Path(exists=True))
 @click.option("--format", "-f", "fmt", type=str, help="Force format: bruker")
 @click.option("--solvent", type=str, help="Override solvent for referencing")
+@click.option("--no-vendor", is_flag=True,
+              help="Use nmr_match peak picking instead of Bruker peak list")
 @click.pass_context
-def inspect_cmd(ctx, path, fmt, solvent):
+def inspect_cmd(ctx, path, fmt, solvent, no_vendor):
     """Inspect a single spectrum — extraction debug tool.
 
     Reads raw data, extracts features, and outputs a detailed table
@@ -377,7 +379,7 @@ def inspect_cmd(ctx, path, fmt, solvent):
     spectrum = pipeline.process(spectrum)
 
     # Extract
-    fv = _try_extract_features(extractor, spectrum, path)
+    fv = _try_extract_features(extractor, spectrum, path, no_vendor=no_vendor)
 
     # Calculate relative areas
     total_area = sum(p.area for p in fv.peaks)
@@ -460,7 +462,7 @@ def match_cmd(ctx, path, library_path, fmt, top, min_score, output_path,
 
     click.echo("Processing...")
     spectrum = pipeline.process(spectrum)
-    fv = _try_extract_features(extractor, spectrum, path)
+    fv = _try_extract_features(extractor, spectrum, path, no_vendor=False)
     click.echo(f"Extracted: {fv.n_peaks} peaks")
 
     # Match
@@ -545,7 +547,7 @@ def batch_cmd(ctx, input_dir, library_path, output_path, top, min_score, no_prog
         try:
             spectrum = registry.read(str(p))
             spectrum = pipeline.process(spectrum)
-            fv = _try_extract_features(extractor, spectrum, path)
+            fv = _try_extract_features(extractor, spectrum, path, no_vendor=False)
             matches = engine.match(fv, show_progress=False)
             if matches:
                 results.append({
