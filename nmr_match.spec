@@ -3,7 +3,7 @@
 
 import sys
 a = Analysis(
-    ["src/nmr_match/ui/main_window.py"],
+    ["launcher.py"],
     pathex=["src"],
     binaries=[],
     datas=[
