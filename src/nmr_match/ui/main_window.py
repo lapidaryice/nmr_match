@@ -23,7 +23,7 @@ from .spectrum_viewer import SpectrumOverlayDialog
 class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("核磁谱图筛查工具 v1.0")
+        self.setWindowTitle("核磁谱图筛查工具 v1.1")
         self.setMinimumSize(900, 650)
         self.resize(1100, 750)
 
