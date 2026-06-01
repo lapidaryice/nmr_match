@@ -2,6 +2,7 @@
 
 import csv
 import os
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -118,27 +119,34 @@ class MainWindow(QMainWindow):
 
     # ── Config ────────────────────────────────────────────
 
-    def _project_root(self) -> Path:
-        """Find the project root directory."""
+    def _base_path(self) -> Path:
+        """Return the base directory for bundled resources.
+
+        Works in dev mode and PyInstaller one-folder mode.
+        """
+        if getattr(sys, 'frozen', False):
+            if hasattr(sys, '_MEIPASS'):
+                return Path(sys._MEIPASS)
+            return Path(sys.executable).parent / "_internal"
         return Path(__file__).parent.parent.parent.parent
 
     def _load_config(self):
-        root = self._project_root()
+        base = self._base_path()
         paths = [
+            base / "config" / "default.yaml",
             Path("config/default.yaml"),
-            root / "config" / "default.yaml",
+            Path(__file__).parent.parent.parent.parent / "config" / "default.yaml",
         ]
         for p in paths:
             if p.exists():
                 try:
                     self._config = load_config(str(p))
                     self._status_label.setText(f"配置已加载: {p}")
-                    # Set default library path
-                    default_lib = root / "data" / "library" / "standards.h5"
+                    default_lib = base / "data" / "library" / "standards.h5"
                     if default_lib.exists():
                         self._lib_edit.setText(str(default_lib))
                     return
-                except Exception as e:
+                except Exception:
                     pass
         self._status_label.setText("警告: 未找到配置文件，使用默认参数")
         self._config = AppConfig()
