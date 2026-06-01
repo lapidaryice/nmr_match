@@ -4,6 +4,7 @@ import csv
 import os
 from pathlib import Path
 
+import numpy as np
 from PyQt6.QtWidgets import (
     QMainWindow, QWidget, QVBoxLayout, QHBoxLayout,
     QPushButton, QLineEdit, QLabel, QProgressBar,
@@ -14,7 +15,9 @@ from PyQt6.QtCore import Qt
 from PyQt6.QtGui import QFont
 
 from ..utils.config import load_config, AppConfig
+from ..library.store import LibraryStore, LibraryStoreConfig
 from .worker import MatchWorker
+from .spectrum_viewer import SpectrumOverlayDialog
 
 
 class MainWindow(QMainWindow):
@@ -27,6 +30,9 @@ class MainWindow(QMainWindow):
         self._config: AppConfig | None = None
         self._worker: MatchWorker | None = None
         self._results_data: list[dict] = []
+        self._lib_path: str = ""
+        self._row_data: dict[int, tuple] = {}  # row -> (sample_name, query_data)
+        self._viewer: SpectrumOverlayDialog | None = None
 
         self._setup_ui()
         self._load_config()
@@ -105,6 +111,7 @@ class MainWindow(QMainWindow):
         self._table.setSelectionBehavior(QTableWidget.SelectionBehavior.SelectRows)
         self._table.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
         self._table.setSortingEnabled(False)
+        self._table.cellDoubleClicked.connect(self._on_cell_double_clicked)
         table_layout.addWidget(self._table)
 
         main_layout.addWidget(table_group, 1)
@@ -177,6 +184,8 @@ class MainWindow(QMainWindow):
 
         # Reset state
         self._results_data = []
+        self._row_data = {}
+        self._lib_path = lib_path
         self._table.setRowCount(0)
         self._export_btn.setEnabled(False)
         self._start_btn.setEnabled(False)
@@ -199,7 +208,8 @@ class MainWindow(QMainWindow):
         self._progress.setValue(current)
         self._status_label.setText(f"处理样品 {current}/{total}...")
 
-    def _on_sample_done(self, name: str, results: list):
+    def _on_sample_done(self, name: str, results: list,
+                         ppm_scale=None, spec_data=None):
         """Show each matched sample in the table as it completes."""
         # Only show high-confidence matches
         hi_matches = [r for r in results if r.composite_score >= 0.80]
@@ -222,6 +232,9 @@ class MainWindow(QMainWindow):
             score_item = QTableWidgetItem(f"{m.composite_score:.4f}")
             score_item.setForeground(Qt.GlobalColor.darkGreen)
             self._table.setItem(row, 3, score_item)
+
+            # Store query spectrum data for overlay
+            self._row_data[row] = (name, m.entry_id, ppm_scale, spec_data)
 
     def _on_finished(self, all_results: list[dict]):
         self._results_data = all_results
@@ -248,6 +261,43 @@ class MainWindow(QMainWindow):
             f"{unmatched} 无高置信度匹配, "
             f"{errors} 错误"
         )
+
+    def _on_cell_double_clicked(self, row: int, col: int):
+        """Open spectrum overlay when a result row is double-clicked."""
+        if row not in self._row_data:
+            return
+        sample_name, entry_id, q_ppm, q_spec = self._row_data[row]
+        if q_ppm is None or q_spec is None:
+            QMessageBox.warning(self, "无法显示", "该样品的谱图数据不可用。")
+            return
+
+        # Read standard spectrum from library
+        try:
+            store = LibraryStore(LibraryStoreConfig(library_path=Path(self._lib_path)))
+            store.open("r")
+            lib_entry = store.read_entry(entry_id)
+            lib_name = lib_entry.source_metadata.get("name", entry_id)
+            lib_spec_data = store.read_spectrum(entry_id)
+            store.close()
+
+            if lib_spec_data is None:
+                QMessageBox.warning(self, "无法显示",
+                                    f"标准品 {lib_name} 的谱图数据未存储在库中。\n"
+                                    "请用最新代码重建谱库。")
+                return
+        except Exception as e:
+            QMessageBox.warning(self, "读取失败", f"无法读取标准谱图: {e}")
+            return
+
+        # Show overlay
+        if self._viewer is None:
+            self._viewer = SpectrumOverlayDialog(self)
+        self._viewer.set_data(
+            sample_name, q_ppm, q_spec,
+            lib_name, lib_spec_data["ppm_scale"], lib_spec_data["real_data"]
+        )
+        self._viewer.show()
+        self._viewer.raise_()
 
     def _on_error(self, message: str):
         self._start_btn.setEnabled(True)

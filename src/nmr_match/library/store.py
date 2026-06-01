@@ -208,6 +208,17 @@ class LibraryStore:
             "source_path": grp.attrs.get("source_path", ""),
         }
 
+    def read_spectrum(self, entry_id: str) -> dict | None:
+        """Read stored spectrum data for plotting. Returns None if not stored."""
+        grp = self.file["library"][self.ENTRIES_PATH][entry_id]
+        spec_grp = grp.get("spectrum")
+        if spec_grp is None:
+            return None
+        return {
+            "real_data": spec_grp["real_data"][:],
+            "ppm_scale": spec_grp["ppm_scale"][:],
+        }
+
     def read_all_metadata(self) -> list[dict]:
         """Read metadata for all entries."""
         entries = self.file["library"][self.ENTRIES_PATH]

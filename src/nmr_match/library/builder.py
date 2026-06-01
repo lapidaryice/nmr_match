@@ -82,11 +82,12 @@ class LibraryBuilder:
                 continue
 
             try:
-                fv = self._process_one(entry_path, compound_name)
-                if fv is None:
+                result = self._process_one(entry_path, compound_name)
+                if result[0] is None:
                     raise ValueError("Feature extraction returned None")
+                fv, spectrum = result
 
-                self.store.write_entry(entry_id, fv)
+                self.store.write_entry(entry_id, fv, spectrum=spectrum)
                 succeeded += 1
 
             except Exception as e:
@@ -111,8 +112,10 @@ class LibraryBuilder:
             return path.name
         return path.name
 
-    def _process_one(self, spec_path: Path, compound_name: str) -> FeatureVector | None:
-        """Process a single standard spectrum end-to-end."""
+    def _process_one(self, spec_path: Path, compound_name: str) -> tuple[FeatureVector, object] | tuple[None, None]:
+        """Process a single standard spectrum end-to-end.
+        Returns (feature_vector, spectrum) or (None, None) on failure.
+        """
         spectrum = registry.read(str(spec_path))
         spectrum.metadata["name"] = compound_name
 
@@ -130,4 +133,4 @@ class LibraryBuilder:
         fv = self.extractor.extract(spectrum, pre_picked=pre_picked)
         fv.source_metadata["name"] = compound_name
         fv.source_metadata["solvent"] = spectrum.params.get("solvent", "")
-        return fv
+        return fv, spectrum

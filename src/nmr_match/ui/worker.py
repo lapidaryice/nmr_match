@@ -27,7 +27,7 @@ class MatchWorker(QThread):
 
     progress = pyqtSignal(int, int)  # current, total (candidate level)
     sample_progress = pyqtSignal(int, int)  # sample level
-    sample_done = pyqtSignal(str, list)  # sample_name, match_results
+    sample_done = pyqtSignal(str, list, object, object)  # name, results, ppm_scale, spec_data
     finished = pyqtSignal(list)  # all results: list of dicts
     error = pyqtSignal(str)
 
@@ -99,8 +99,12 @@ class MatchWorker(QThread):
                         "sample": sample_path.name,
                         "results": results,
                         "n_peaks": fv.n_peaks,
+                        "ppm_scale": spectrum.ppm_scale,
+                        "spec_data": spectrum.processed_data,
                     })
-                    self.sample_done.emit(sample_path.name, results)
+                    self.sample_done.emit(sample_path.name, results,
+                                          spectrum.ppm_scale,
+                                          spectrum.processed_data)
 
                 except Exception as e:
                     all_results.append({
@@ -109,7 +113,7 @@ class MatchWorker(QThread):
                         "n_peaks": 0,
                         "error": str(e),
                     })
-                    self.sample_done.emit(sample_path.name, [])
+                    self.sample_done.emit(sample_path.name, [], None, None)
 
             self.sample_progress.emit(total, total)
             store.close()
