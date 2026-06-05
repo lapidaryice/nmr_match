@@ -11,6 +11,7 @@ from .utils.logging import setup_logging, get_logger
 from .utils.progress import create_progress
 from .io.registry import registry
 from .io.bruker import BrukerReader
+from .io.jcampdx import JCAMPDXReader
 from .processing.pipeline import ProcessingPipeline
 from .features.fingerprint import FeatureExtractor
 from .library.store import LibraryStore, LibraryStoreConfig
@@ -26,30 +27,10 @@ DEFAULT_SOLVENTS = Path(__file__).parent.parent.parent / "config" / "solvents.ya
 
 
 def _try_extract_features(extractor, spectrum, spec_path=None, no_vendor=False):
-    """Extract features, preferring Bruker pre-picked peaks if available."""
-    pre_picked = None
-    if spec_path and spectrum.is_processed and not no_vendor:
-        try:
-            from .io.bruker import BrukerReader
-            pre_picked = BrukerReader().read_peak_list(str(spec_path))
-        except Exception:
-            pass
-    try:
-        fv = extractor.extract(spectrum, pre_picked=pre_picked)
-        fv.source_metadata["solvent"] = spectrum.params.get("solvent", "")
-        return fv
-    except Exception:
-        # Fallback: retry with Bruker peaks if pure nmr_match failed
-        if no_vendor and spec_path and spectrum.is_processed:
-            try:
-                from .io.bruker import BrukerReader
-                pre_picked = BrukerReader().read_peak_list(str(spec_path))
-                fv = extractor.extract(spectrum, pre_picked=pre_picked)
-                fv.source_metadata["solvent"] = spectrum.params.get("solvent", "")
-                return fv
-            except Exception:
-                pass
-        raise
+    """Extract features using standard nmr_match peak picking."""
+    fv = extractor.extract(spectrum)
+    fv.source_metadata["solvent"] = spectrum.params.get("solvent", "")
+    return fv
 
 
 def _resolve_config_path(path_str: str) -> Path:
@@ -156,9 +137,11 @@ def cli(ctx, config, debug):
     ctx.ensure_object(dict)
     ctx.obj["config"] = load_config(config_path) if config_path.exists() else AppConfig()
     ctx.obj["config_path"] = config_path
-    # Register reader
+    # Register readers
     if not any(isinstance(r, BrukerReader) for r in registry._readers):
         registry.register_reader(BrukerReader())
+    if not any(isinstance(r, JCAMPDXReader) for r in registry._readers):
+        registry.register_reader(JCAMPDXReader())
 
 
 # ── Library management ──

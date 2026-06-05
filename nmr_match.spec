@@ -20,6 +20,7 @@ a = Analysis(
         "nmr_match.io",
         "nmr_match.io.base",
         "nmr_match.io.bruker",
+        "nmr_match.io.jcampdx",
         "nmr_match.io.registry",
         "nmr_match.processing",
         "nmr_match.processing.pipeline",
@@ -56,6 +57,8 @@ a = Analysis(
         "nmrglue",
         "nmrglue.fileio",
         "nmrglue.fileio.bruker",
+        "nmrglue.fileio.jcampdx",
+        "nmrglue.fileio.fileiobase",
         "nmrglue.process",
         "nmrglue.process.proc_autophase",
         "nmrglue.process.proc_bl",
@@ -106,7 +109,7 @@ exe = EXE(
     bootloader_ignore_signals=False,
     strip=False,
     upx=True,
-    console=True,  # Show console for error messages
+    console=False,
     icon=None,
 )
 

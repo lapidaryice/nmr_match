@@ -8,6 +8,7 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 
 from ..io.registry import ReaderRegistry, registry
 from ..io.bruker import BrukerReader
+from ..io.jcampdx import JCAMPDXReader
 from ..processing.pipeline import ProcessingPipeline
 from ..features.fingerprint import FeatureExtractor
 from ..models.feature_vector import FeatureVector
@@ -51,9 +52,11 @@ class LibraryBuilder:
         if not standards_dir.is_dir():
             raise FileNotFoundError(f"Standards directory not found: {standards_dir}")
 
-        # Register Bruker reader if not already registered
+        # Register readers if not already registered
         if not any(isinstance(r, BrukerReader) for r in registry._readers):
             registry.register_reader(BrukerReader())
+        if not any(isinstance(r, JCAMPDXReader) for r in registry._readers):
+            registry.register_reader(JCAMPDXReader())
 
         # Discover standard directories (each subdirectory = one compound)
         entries = [
@@ -119,18 +122,8 @@ class LibraryBuilder:
         spectrum = registry.read(str(spec_path))
         spectrum.metadata["name"] = compound_name
 
-        # Try Bruker peaklist.xml for pre-picked peaks (TopSpin quality)
-        pre_picked = None
-        if spectrum.is_processed:
-            try:
-                from ..io.bruker import BrukerReader
-                reader = BrukerReader()
-                pre_picked = reader.read_peak_list(str(spec_path))
-            except Exception:
-                pass
-
         spectrum = self.pipeline.process(spectrum)
-        fv = self.extractor.extract(spectrum, pre_picked=pre_picked)
+        fv = self.extractor.extract(spectrum)
         fv.source_metadata["name"] = compound_name
         fv.source_metadata["solvent"] = spectrum.params.get("solvent", "")
         return fv, spectrum

@@ -6,12 +6,13 @@ from PyQt6.QtCore import QThread, pyqtSignal
 
 from ..io.registry import registry
 from ..io.bruker import BrukerReader
+from ..io.jcampdx import JCAMPDXReader
 from ..processing.pipeline import ProcessingPipeline
 from ..features.fingerprint import FeatureExtractor
 from ..library.store import LibraryStore, LibraryStoreConfig
 from ..library.index import LibraryIndex
 from ..matching.engine import MatchingEngine
-from ..utils.config import AppConfig
+from ..utils.config import AppConfig, load_solvents
 
 
 class MatchWorker(QThread):
@@ -49,18 +50,40 @@ class MatchWorker(QThread):
             # 2. Setup processing
             if not any(isinstance(r, BrukerReader) for r in registry._readers):
                 registry.register_reader(BrukerReader())
+            if not any(isinstance(r, JCAMPDXReader) for r in registry._readers):
+                registry.register_reader(JCAMPDXReader())
 
-            pipeline = ProcessingPipeline(self.config.processing)
+            # Load solvent shifts for referencing (must match CLI behavior)
+            from pathlib import Path as _Path
+            solvents = {}
+            for candidate in [
+                _Path("config/solvents.yaml"),
+                _Path(__file__).parent.parent.parent.parent / "config" / "solvents.yaml",
+            ]:
+                if candidate.exists():
+                    solvents = load_solvents(str(candidate))
+                    break
+
+            pipeline = ProcessingPipeline(self.config.processing, solvents)
             extractor = FeatureExtractor(self.config.features)
             engine = MatchingEngine(store, index, self.config.matching)
 
-            # 3. Discover unknown spectra
-            unknowns = [
-                d for d in self.unknown_dir.iterdir()
-                if d.is_dir() and not d.name.startswith(".")
-            ]
+            # 3. Discover unknown spectra (subdirectories + individual files)
+            unknowns = []
+            for entry in sorted(self.unknown_dir.iterdir()):
+                if entry.name.startswith("."):
+                    continue
+                if entry.is_dir():
+                    unknowns.append(entry)
+                elif entry.is_file():
+                    try:
+                        registry.detect(str(entry))
+                        unknowns.append(entry)
+                    except Exception:
+                        pass
+
             if not unknowns:
-                self.error.emit("No subdirectories found in the selected folder.")
+                self.error.emit("No readable spectra found in the selected folder.")
                 store.close()
                 return
 
@@ -71,21 +94,14 @@ class MatchWorker(QThread):
             for i, sample_path in enumerate(unknowns):
                 self.sample_progress.emit(i, total)
 
+                sample_name = sample_path.stem if sample_path.is_file() else sample_path.name
+
                 try:
                     spectrum = registry.read(str(sample_path))
                     spectrum = pipeline.process(spectrum)
 
-                    # Use Bruker pre-picked peaks for hybrid extraction
-                    pre_picked = None
-                    if spectrum.is_processed:
-                        try:
-                            br_reader = BrukerReader()
-                            pre_picked = br_reader.read_peak_list(str(sample_path))
-                        except Exception:
-                            pass
-
-                    fv = extractor.extract(spectrum, pre_picked=pre_picked)
-                    fv.source_metadata["name"] = sample_path.name
+                    fv = extractor.extract(spectrum)
+                    fv.source_metadata["name"] = sample_name
                     fv.source_metadata["solvent"] = spectrum.params.get("solvent", "")
 
                     # Match with progress
@@ -96,24 +112,24 @@ class MatchWorker(QThread):
                                           progress_callback=cb)
 
                     all_results.append({
-                        "sample": sample_path.name,
+                        "sample": sample_name,
                         "results": results,
                         "n_peaks": fv.n_peaks,
                         "ppm_scale": spectrum.ppm_scale,
                         "spec_data": spectrum.processed_data,
                     })
-                    self.sample_done.emit(sample_path.name, results,
+                    self.sample_done.emit(sample_name, results,
                                           spectrum.ppm_scale,
                                           spectrum.processed_data)
 
                 except Exception as e:
                     all_results.append({
-                        "sample": sample_path.name,
+                        "sample": sample_name,
                         "results": [],
                         "n_peaks": 0,
                         "error": str(e),
                     })
-                    self.sample_done.emit(sample_path.name, [], None, None)
+                    self.sample_done.emit(sample_name, [], None, None)
 
             self.sample_progress.emit(total, total)
             store.close()

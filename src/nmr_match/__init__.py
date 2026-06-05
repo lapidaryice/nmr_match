@@ -1,6 +1,6 @@
 """NMR Match -- Spectral library matching for unknown compound identification."""
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 
 
 class NmrMatchError(Exception):

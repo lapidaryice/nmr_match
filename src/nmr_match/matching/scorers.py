@@ -124,7 +124,8 @@ def score_multiplicity_match(
             match_score += 0.3
 
     base = match_score / len(q_idx) if len(q_idx) > 0 else 0.0
-    return float(min(1.0, base))
+    coverage = len(q_idx) / len(candidate_peaks) if candidate_peaks else 0.0
+    return float(min(1.0, base * coverage))
 
 
 def score_coupling_match(
@@ -153,4 +154,6 @@ def score_coupling_match(
                 j_diffs.append(max(0.0, 1.0 - best / tolerance_hz) if best <= tolerance_hz else 0.0)
             j_scores.append(np.mean(j_diffs) if j_diffs else 0.0)
 
-    return float(np.mean(j_scores)) if j_scores else 0.0
+    avg = float(np.mean(j_scores)) if j_scores else 0.0
+    coverage = len(q_idx) / len(candidate_peaks) if candidate_peaks else 0.0
+    return float(min(1.0, avg * coverage))
