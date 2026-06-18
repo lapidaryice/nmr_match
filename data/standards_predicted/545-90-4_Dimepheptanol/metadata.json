@@ -1,0 +1,9 @@
+{
+  "cn_name": "地美庚醇",
+  "en_name": "Dimepheptanol",
+  "cas": "545-90-4",
+  "display_name": "地美庚醇 | Dimepheptanol | CAS 545-90-4",
+  "smiles": "CCC(C(CC(C)N(C)C)(C1=CC=CC=C1)C2=CC=CC=C2)O",
+  "n_peaks": 8,
+  "solvent": "CDCl3"
+}

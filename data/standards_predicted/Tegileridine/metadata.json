@@ -1,0 +1,9 @@
+{
+  "cn_name": "泰吉利定",
+  "en_name": "Tegileridine",
+  "cas": "",
+  "display_name": "泰吉利定 | Tegileridine",
+  "smiles": "CCO[C@H]1CC[C@@H](C2=CC=CC=C12)NCC[C@]3(CCOC4(C3)CCCC4)C5=CC=CC=N5",
+  "n_peaks": 11,
+  "solvent": "CDCl3"
+}

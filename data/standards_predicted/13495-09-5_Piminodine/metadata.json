@@ -1,0 +1,9 @@
+{
+  "cn_name": "匹米诺定",
+  "en_name": "Piminodine",
+  "cas": "13495-09-5",
+  "display_name": "匹米诺定 | Piminodine | CAS 13495-09-5",
+  "smiles": "CCOC(=O)C1(CCN(CC1)CCCNC2=CC=CC=C2)C3=CC=CC=C3",
+  "n_peaks": 6,
+  "solvent": "CDCl3"
+}

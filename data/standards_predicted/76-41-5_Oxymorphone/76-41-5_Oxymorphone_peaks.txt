@@ -1,0 +1,15 @@
+Compound: 76-41-5_Oxymorphone
+Solvent: CDCl3
+Predicted peaks: 10
+   Shift    Int  Mult           J(Hz)  Assignment
+------------------------------------------------------------
+   7.303   0.50  d                7.0  CH
+   6.200   0.25  s                  -  CH
+   5.493   0.25  s(br)              -  OH
+   4.500   0.25  t           7.0, 7.0  CH
+   3.306   0.50  d                7.0  CH
+   2.800   0.50  t           7.0, 7.0  CH
+   2.503   0.25  s(br)              -  OH
+   2.404   0.75  s                  -  CH
+   2.300   1.00  t           7.0, 7.0  CH
+   1.597   0.50  t           7.0, 7.0  CH

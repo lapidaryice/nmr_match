@@ -1,0 +1,9 @@
+{
+  "cn_name": "奥列巴文",
+  "en_name": "Oripavine",
+  "cas": "467-04-9",
+  "display_name": "奥列巴文 | Oripavine | CAS 467-04-9",
+  "smiles": "CN1CC[C@]23[C@@H]4C(=CC=C2[C@H]1CC5=C3C(=C(C=C5)O)O4)OC",
+  "n_peaks": 9,
+  "solvent": "CDCl3"
+}

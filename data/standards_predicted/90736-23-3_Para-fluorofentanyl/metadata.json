@@ -1,0 +1,9 @@
+{
+  "cn_name": "对氟芬太尼",
+  "en_name": "Para-fluorofentanyl",
+  "cas": "90736-23-3",
+  "display_name": "对氟芬太尼 | Para-fluorofentanyl | CAS 90736-23-3",
+  "smiles": "CCC(=O)N(C1CCN(CC1)CCC2=CC=CC=C2)C3=CC=C(C=C3)F",
+  "n_peaks": 8,
+  "solvent": "CDCl3"
+}

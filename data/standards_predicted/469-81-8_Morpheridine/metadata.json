@@ -1,0 +1,9 @@
+{
+  "cn_name": "吗哌利定",
+  "en_name": "Morpheridine",
+  "cas": "469-81-8",
+  "display_name": "吗哌利定 | Morpheridine | CAS 469-81-8",
+  "smiles": "CCOC(=O)C1(CCN(CC1)CCN2CCOCC2)C3=CC=CC=C3",
+  "n_peaks": 6,
+  "solvent": "CDCl3"
+}

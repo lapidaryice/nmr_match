@@ -1,0 +1,9 @@
+{
+  "cn_name": "醋氢可酮",
+  "en_name": "Thebacon",
+  "cas": "466-90-0",
+  "display_name": "醋氢可酮 | Thebacon | CAS 466-90-0",
+  "smiles": "CC(=O)OC1=CC[C@H]2[C@H]3CC4=C5[C@]2([C@H]1OC5=C(C=C4)OC)CCN3C",
+  "n_peaks": 12,
+  "solvent": "CDCl3"
+}

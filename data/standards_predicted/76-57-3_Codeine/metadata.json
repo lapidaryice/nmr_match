@@ -1,0 +1,9 @@
+{
+  "cn_name": "可待因 *",
+  "en_name": "Codeine",
+  "cas": "76-57-3",
+  "display_name": "可待因 * | Codeine | CAS 76-57-3",
+  "smiles": "CN1CC[C@]23[C@@H]4[C@H]1CC5=C2C(=C(C=C5)OC)O[C@H]3[C@H](C=C4)O",
+  "n_peaks": 12,
+  "solvent": "CDCl3"
+}

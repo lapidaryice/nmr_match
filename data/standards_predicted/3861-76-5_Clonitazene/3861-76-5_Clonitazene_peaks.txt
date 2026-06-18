@@ -1,0 +1,10 @@
+Compound: 3861-76-5_Clonitazene
+Solvent: CDCl3
+Predicted peaks: 5
+   Shift    Int  Mult           J(Hz)  Assignment
+------------------------------------------------------------
+   7.300   1.00  s                  -  CH
+   5.300   0.29  s                  -  CH
+   3.797   0.29  t           7.0, 7.0  CH
+   2.802   0.86  q       7.0, 7.0, 7.0  CH
+   0.894   0.86  t           7.0, 7.0  CH

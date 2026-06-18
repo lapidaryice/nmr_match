@@ -1,0 +1,9 @@
+{
+  "cn_name": "阿法罗定",
+  "en_name": "Alphaprodine",
+  "cas": "77-20-3",
+  "display_name": "阿法罗定 | Alphaprodine | CAS 77-20-3",
+  "smiles": "CCC(=O)O[C@@]1(CCN(C[C@@H]1C)C)C2=CC=CC=C2",
+  "n_peaks": 6,
+  "solvent": "CDCl3"
+}

@@ -1,0 +1,9 @@
+{
+  "cn_name": "美沙酮 *",
+  "en_name": "Methadone",
+  "cas": "76-99-3",
+  "display_name": "美沙酮 * | Methadone | CAS 76-99-3",
+  "smiles": "CCC(=O)C(CC(C)N(C)C)(C1=CC=CC=C1)C2=CC=CC=C2",
+  "n_peaks": 6,
+  "solvent": "CDCl3"
+}

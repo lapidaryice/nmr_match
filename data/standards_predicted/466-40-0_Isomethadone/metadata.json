@@ -1,0 +1,9 @@
+{
+  "cn_name": "异美沙酮",
+  "en_name": "Isomethadone",
+  "cas": "466-40-0",
+  "display_name": "异美沙酮 | Isomethadone | CAS 466-40-0",
+  "smiles": "CCC(=O)C(C1=CC=CC=C1)(C2=CC=CC=C2)C(C)CN(C)C",
+  "n_peaks": 6,
+  "solvent": "CDCl3"
+}

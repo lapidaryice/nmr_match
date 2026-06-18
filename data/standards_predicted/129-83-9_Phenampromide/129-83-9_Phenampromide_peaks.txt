@@ -1,0 +1,11 @@
+Compound: 129-83-9_Phenampromide
+Solvent: CDCl3
+Predicted peaks: 6
+   Shift    Int  Mult           J(Hz)  Assignment
+------------------------------------------------------------
+   7.298   0.83  dd          8.0, 5.0  CH
+   3.202   0.17  m       7.0, 7.0, 7.0  CH
+   2.802   1.00  d                7.0  CH
+   2.304   0.33  q       7.0, 7.0, 7.0  CH
+   1.301   1.00  m       7.0, 7.0, 7.0  CH
+   0.900   1.00  t           7.0, 7.0  CH

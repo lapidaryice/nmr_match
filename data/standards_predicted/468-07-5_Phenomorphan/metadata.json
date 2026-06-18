@@ -1,0 +1,9 @@
+{
+  "cn_name": "非诺啡烷",
+  "en_name": "Phenomorphan",
+  "cas": "468-07-5",
+  "display_name": "非诺啡烷 | Phenomorphan | CAS 468-07-5",
+  "smiles": "C1CC[C@@]23CCN([C@@H]([C@@H]2C1)CC4=C3C=C(C=C4)O)CCC5=CC=CC=C5",
+  "n_peaks": 9,
+  "solvent": "CDCl3"
+}

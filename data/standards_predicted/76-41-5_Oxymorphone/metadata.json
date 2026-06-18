@@ -1,0 +1,9 @@
+{
+  "cn_name": "羟吗啡酮",
+  "en_name": "Oxymorphone",
+  "cas": "76-41-5",
+  "display_name": "羟吗啡酮 | Oxymorphone | CAS 76-41-5",
+  "smiles": "CN1CC[C@]23[C@@H]4C(=O)CC[C@]2([C@H]1CC5=C3C(=C(C=C5)O)O4)O",
+  "n_peaks": 10,
+  "solvent": "CDCl3"
+}

@@ -1,0 +1,11 @@
+Compound: 524-84-5_Dimethylthiambutene
+Solvent: CDCl3
+Predicted peaks: 6
+   Shift    Int  Mult           J(Hz)  Assignment
+------------------------------------------------------------
+   7.801   0.33  d                7.0  CH
+   7.300   0.67  dd          8.0, 5.0  CH
+   5.599   0.17  d                7.0  CH
+   3.197   0.17  m       7.0, 7.0, 7.0  CH
+   2.400   1.00  s                  -  CH
+   0.900   0.50  d                7.0  CH

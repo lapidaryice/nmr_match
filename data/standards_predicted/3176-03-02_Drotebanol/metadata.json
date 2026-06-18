@@ -1,0 +1,9 @@
+{
+  "cn_name": "羟蒂巴酚",
+  "en_name": "Drotebanol",
+  "cas": "3176-03-02",
+  "display_name": "羟蒂巴酚 | Drotebanol | CAS 3176-03-02",
+  "smiles": "CN1CC[C@]23C[C@@H](CC[C@]2([C@H]1CC4=C3C(=C(C=C4)OC)OC)O)O",
+  "n_peaks": 11,
+  "solvent": "CDCl3"
+}

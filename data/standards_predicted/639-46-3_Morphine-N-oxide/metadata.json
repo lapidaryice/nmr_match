@@ -1,0 +1,9 @@
+{
+  "cn_name": "吗啡 - N - 氧化物",
+  "en_name": "Morphine-N-oxide",
+  "cas": "639-46-3",
+  "display_name": "吗啡 - N - 氧化物 | Morphine-N-oxide | CAS 639-46-3",
+  "smiles": "C[N+]1(CC[C@]23[C@@H]4[C@H]1CC5=C2C(=C(C=C5)O)O[C@H]3[C@H](C=C4)O)[O-]",
+  "n_peaks": 11,
+  "solvent": "CDCl3"
+}

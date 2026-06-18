@@ -1,0 +1,9 @@
+{
+  "cn_name": "左吗拉胺",
+  "en_name": "Levomoramide",
+  "cas": "5666-11-05",
+  "display_name": "左吗拉胺 | Levomoramide | CAS 5666-11-05",
+  "smiles": "C[C@@H](CN1CCOCC1)C(C2=CC=CC=C2)(C3=CC=CC=C3)C(=O)N4CCCC4",
+  "n_peaks": 7,
+  "solvent": "CDCl3"
+}

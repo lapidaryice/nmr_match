@@ -1,0 +1,11 @@
+Compound: 13495-09-5_Piminodine
+Solvent: CDCl3
+Predicted peaks: 6
+   Shift    Int  Mult           J(Hz)  Assignment
+------------------------------------------------------------
+   7.300   1.00  dd          8.0, 5.0  CH
+   3.795   0.20  q       7.0, 7.0, 7.0  CH
+   2.799   0.80  dt      8.0, 5.0, 5.0  CH
+   2.301   0.40  t           7.0, 7.0  CH
+   1.302   0.20  m       7.0, 7.0, 7.0  CH
+   1.199   0.40  s(br)              -  CH

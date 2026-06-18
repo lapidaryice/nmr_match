@@ -1,0 +1,9 @@
+{
+  "cn_name": "消旋甲啡烷",
+  "en_name": "Racemethorphan",
+  "cas": "510-53-2",
+  "display_name": "消旋甲啡烷 | Racemethorphan | CAS 510-53-2",
+  "smiles": "CN1CCC23CCCCC2C1CC4=C3C=C(C=C4)OC",
+  "n_peaks": 9,
+  "solvent": "CDCl3"
+}

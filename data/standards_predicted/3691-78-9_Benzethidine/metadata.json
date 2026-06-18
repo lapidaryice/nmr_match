@@ -1,0 +1,9 @@
+{
+  "cn_name": "苄替啶",
+  "en_name": "Benzethidine",
+  "cas": "3691-78-9",
+  "display_name": "苄替啶 | Benzethidine | CAS 3691-78-9",
+  "smiles": "CCOC(=O)C1(CCN(CC1)CCOCC2=CC=CC=C2)C3=CC=CC=C3",
+  "n_peaks": 7,
+  "solvent": "CDCl3"
+}

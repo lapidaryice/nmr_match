@@ -1,0 +1,9 @@
+{
+  "cn_name": "吗苯丁酯",
+  "en_name": "Dioxaphetyl Butyrate",
+  "cas": "467-86-7",
+  "display_name": "吗苯丁酯 | Dioxaphetyl Butyrate | CAS 467-86-7",
+  "smiles": "CCOC(=O)C(CCN1CCOCC1)(C2=CC=CC=C2)C3=CC=CC=C3",
+  "n_peaks": 6,
+  "solvent": "CDCl3"
+}

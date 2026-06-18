@@ -1,0 +1,9 @@
+{
+  "cn_name": "哌替啶中间体 C",
+  "en_name": "Pethidine Intermediate C",
+  "cas": "3627-48-3",
+  "display_name": "哌替啶中间体 C | Pethidine Intermediate C | CAS 3627-48-3",
+  "smiles": "CN1CCC(CC1)(C2=CC=CC=C2)C(=O)O",
+  "n_peaks": 5,
+  "solvent": "CDCl3"
+}

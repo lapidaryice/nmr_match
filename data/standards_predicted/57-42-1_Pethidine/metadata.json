@@ -1,0 +1,9 @@
+{
+  "cn_name": "哌替啶 *",
+  "en_name": "Pethidine",
+  "cas": "57-42-1",
+  "display_name": "哌替啶 * | Pethidine | CAS 57-42-1",
+  "smiles": "CCOC(=O)C1(CCN(CC1)C)C2=CC=CC=C2",
+  "n_peaks": 6,
+  "solvent": "CDCl3"
+}

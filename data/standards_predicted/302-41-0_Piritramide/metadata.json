@@ -1,0 +1,9 @@
+{
+  "cn_name": "哌腈米特",
+  "en_name": "Piritramide",
+  "cas": "302-41-0",
+  "display_name": "哌腈米特 | Piritramide | CAS 302-41-0",
+  "smiles": "C1CCN(CC1)C2(CCN(CC2)CCC(C#N)(C3=CC=CC=C3)C4=CC=CC=C4)C(=O)N",
+  "n_peaks": 5,
+  "solvent": "CDCl3"
+}

@@ -1,0 +1,9 @@
+{
+  "cn_name": "贝齐米特",
+  "en_name": "Bezitramide",
+  "cas": "15301-48-1",
+  "display_name": "贝齐米特 | Bezitramide | CAS 15301-48-1",
+  "smiles": "CCC(=O)N1C2=CC=CC=C2N(C1=O)C3CCN(CC3)CCC(C#N)(C4=CC=CC=C4)C5=CC=CC=C5",
+  "n_peaks": 6,
+  "solvent": "CDCl3"
+}

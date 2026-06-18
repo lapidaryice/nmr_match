@@ -1,0 +1,9 @@
+{
+  "cn_name": "二乙噻丁",
+  "en_name": "Diethylthiambutene",
+  "cas": "86-14-6",
+  "display_name": "二乙噻丁 | Diethylthiambutene | CAS 86-14-6",
+  "smiles": "CCN(CC)C(C)C=C(C1=CC=CS1)C2=CC=CS2",
+  "n_peaks": 6,
+  "solvent": "CDCl3"
+}

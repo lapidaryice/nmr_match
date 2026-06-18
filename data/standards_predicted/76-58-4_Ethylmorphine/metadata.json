@@ -1,0 +1,9 @@
+{
+  "cn_name": "乙基吗啡 *",
+  "en_name": "Ethylmorphine",
+  "cas": "76-58-4",
+  "display_name": "乙基吗啡 * | Ethylmorphine | CAS 76-58-4",
+  "smiles": "CCOC1=C2C3=C(C[C@@H]4[C@H]5[C@]3(CCN4C)[C@@H](O2)[C@H](C=C5)O)C=C1",
+  "n_peaks": 13,
+  "solvent": "CDCl3"
+}

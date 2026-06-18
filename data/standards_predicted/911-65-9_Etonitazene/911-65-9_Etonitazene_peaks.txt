@@ -1,0 +1,11 @@
+Compound: 911-65-9_Etonitazene
+Solvent: CDCl3
+Predicted peaks: 6
+   Shift    Int  Mult           J(Hz)  Assignment
+------------------------------------------------------------
+   7.299   1.00  s                  -  CH
+   5.297   0.29  s                  -  CH
+   3.800   0.57  t           7.0, 7.0  CH
+   2.801   0.86  q       7.0, 7.0, 7.0  CH
+   1.203   0.43  t           7.0, 7.0  CH
+   0.902   0.86  t           7.0, 7.0  CH

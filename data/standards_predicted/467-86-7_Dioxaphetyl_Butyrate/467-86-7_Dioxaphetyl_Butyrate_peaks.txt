@@ -1,0 +1,11 @@
+Compound: 467-86-7_Dioxaphetyl_Butyrate
+Solvent: CDCl3
+Predicted peaks: 6
+   Shift    Int  Mult           J(Hz)  Assignment
+------------------------------------------------------------
+   7.299   1.00  dd          8.0, 5.0  CH
+   3.798   0.60  q       7.0, 7.0, 7.0  CH
+   3.303   0.20  t           7.0, 7.0  CH
+   3.100   0.40  t           7.0, 7.0  CH
+   2.805   0.20  t           7.0, 7.0  CH
+   1.205   0.30  t           7.0, 7.0  CH

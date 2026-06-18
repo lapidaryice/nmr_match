@@ -1,0 +1,9 @@
+{
+  "cn_name": "阿芬太尼",
+  "en_name": "Alfentanil",
+  "cas": "71195-58-9",
+  "display_name": "阿芬太尼 | Alfentanil | CAS 71195-58-9",
+  "smiles": "CCC(=O)N(C1=CC=CC=C1)C2(CCN(CC2)CCN3C(=O)N(N=N3)CC)COC",
+  "n_peaks": 8,
+  "solvent": "CDCl3"
+}

@@ -1,0 +1,9 @@
+{
+  "cn_name": "左美沙芬",
+  "en_name": "Levomethorphan",
+  "cas": "125-70-2",
+  "display_name": "左美沙芬 | Levomethorphan | CAS 125-70-2",
+  "smiles": "CN1CC[C@]23CCCC[C@H]2[C@H]1CC4=C3C=C(C=C4)OC",
+  "n_peaks": 9,
+  "solvent": "CDCl3"
+}

@@ -1,0 +1,9 @@
+{
+  "cn_name": "氯尼他秦",
+  "en_name": "Clonitazene",
+  "cas": "3861-76-5",
+  "display_name": "氯尼他秦 | Clonitazene | CAS 3861-76-5",
+  "smiles": "CCN(CC)CCN1C2=C(C=C(C=C2)[N+](=O)[O-])N=C1CC3=CC=C(C=C3)Cl",
+  "n_peaks": 5,
+  "solvent": "CDCl3"
+}

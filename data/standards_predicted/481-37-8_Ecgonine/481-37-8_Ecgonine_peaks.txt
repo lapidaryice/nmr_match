@@ -1,0 +1,12 @@
+Compound: 481-37-8_Ecgonine
+Solvent: CDCl3
+Predicted peaks: 7
+   Shift    Int  Mult           J(Hz)  Assignment
+------------------------------------------------------------
+   4.200   0.25  m       7.0, 7.0, 7.0  CH
+   3.300   0.25  dd          8.0, 5.0  CH
+   3.199   0.50  dt      8.0, 5.0, 5.0  CH
+   2.502   0.50  s(br)              -  OH
+   2.402   0.75  s                  -  CH
+   1.601   0.50  dd          8.0, 5.0  CH
+   1.301   1.00  dt      8.0, 5.0, 5.0  CH

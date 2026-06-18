@@ -1,0 +1,9 @@
+{
+  "cn_name": "替利定",
+  "en_name": "Tilidine",
+  "cas": "20380-58-9",
+  "display_name": "替利定 | Tilidine | CAS 20380-58-9",
+  "smiles": "CCOC(=O)[C@@]1(CCC=C[C@H]1N(C)C)C2=CC=CC=C2",
+  "n_peaks": 8,
+  "solvent": "CDCl3"
+}

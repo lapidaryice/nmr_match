@@ -1,0 +1,9 @@
+{
+  "cn_name": "烯丙罗定",
+  "en_name": "Allylprodine",
+  "cas": "25384-17-2",
+  "display_name": "烯丙罗定 | Allylprodine | CAS 25384-17-2",
+  "smiles": "CCC(=O)OC1(CCN(CC1CC=C)C)C2=CC=CC=C2",
+  "n_peaks": 8,
+  "solvent": "CDCl3"
+}

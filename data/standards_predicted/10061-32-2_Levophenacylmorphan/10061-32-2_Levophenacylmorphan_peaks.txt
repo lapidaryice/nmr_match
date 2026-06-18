@@ -1,0 +1,14 @@
+Compound: 10061-32-2_Levophenacylmorphan
+Solvent: CDCl3
+Predicted peaks: 9
+   Shift    Int  Mult           J(Hz)  Assignment
+------------------------------------------------------------
+   7.300   1.00  dd          8.0, 5.0  CH
+   5.497   0.12  s(br)              -  OH
+   4.798   0.25  s                  -  CH
+   4.197   0.12  dt      8.0, 5.0, 5.0  CH
+   3.300   0.25  d                7.0  CH
+   2.800   0.25  t           7.0, 7.0  CH
+   2.696   0.12  dt      8.0, 5.0, 5.0  CH
+   2.299   0.50  t           7.0, 7.0  CH
+   1.299   0.75  dt      8.0, 5.0, 5.0  CH

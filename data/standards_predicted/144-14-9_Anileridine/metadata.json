@@ -1,0 +1,9 @@
+{
+  "cn_name": "阿尼利定",
+  "en_name": "Anileridine",
+  "cas": "144-14-9",
+  "display_name": "阿尼利定 | Anileridine | CAS 144-14-9",
+  "smiles": "CCOC(=O)C1(CCN(CC1)CCC2=CC=C(C=C2)N)C3=CC=CC=C3",
+  "n_peaks": 6,
+  "solvent": "CDCl3"
+}

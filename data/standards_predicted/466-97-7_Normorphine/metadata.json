@@ -1,0 +1,9 @@
+{
+  "cn_name": "去甲吗啡",
+  "en_name": "Normorphine",
+  "cas": "466-97-7",
+  "display_name": "去甲吗啡 | Normorphine | CAS 466-97-7",
+  "smiles": "C1CN[C@@H]2CC3=C4[C@@]15[C@H]2C=C[C@@H]([C@@H]5OC4=C(C=C3)O)O",
+  "n_peaks": 11,
+  "solvent": "CDCl3"
+}

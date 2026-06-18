@@ -1,0 +1,9 @@
+{
+  "cn_name": "诺美沙多",
+  "en_name": "Noracymethadol",
+  "cas": "1477-39-0",
+  "display_name": "诺美沙多 | Noracymethadol | CAS 1477-39-0",
+  "smiles": "CCC(C(CC(C)NC)(C1=CC=CC=C1)C2=CC=CC=C2)OC(=O)C",
+  "n_peaks": 9,
+  "solvent": "CDCl3"
+}

@@ -1,0 +1,9 @@
+{
+  "cn_name": "非那丙胺",
+  "en_name": "Phenampromide",
+  "cas": "129-83-9",
+  "display_name": "非那丙胺 | Phenampromide | CAS 129-83-9",
+  "smiles": "CCC(=O)N(C1=CC=CC=C1)C(C)CN2CCCCC2",
+  "n_peaks": 6,
+  "solvent": "CDCl3"
+}

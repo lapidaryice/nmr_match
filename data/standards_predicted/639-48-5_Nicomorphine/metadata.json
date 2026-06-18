@@ -1,0 +1,9 @@
+{
+  "cn_name": "尼可吗啡",
+  "en_name": "Nicomorphine",
+  "cas": "639-48-5",
+  "display_name": "尼可吗啡 | Nicomorphine | CAS 639-48-5",
+  "smiles": "CN1CC[C@]23[C@@H]4[C@H]1CC5=C2C(=C(C=C5)OC(=O)C6=CN=CC=C6)O[C@H]3[C@H](C=C4)OC(=O)C7=CN=CC=C7",
+  "n_peaks": 11,
+  "solvent": "CDCl3"
+}

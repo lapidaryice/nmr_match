@@ -1,0 +1,9 @@
+{
+  "cn_name": "甲地索啡",
+  "en_name": "Methyldesorphine",
+  "cas": "16008-36-0",
+  "display_name": "甲地索啡 | Methyldesorphine | CAS 16008-36-0",
+  "smiles": "CC1=CC[C@H]2[C@H]3CC4=C5[C@]2([C@H]1OC5=C(C=C4)O)CCN3C",
+  "n_peaks": 12,
+  "solvent": "CDCl3"
+}

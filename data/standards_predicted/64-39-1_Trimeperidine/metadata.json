@@ -1,0 +1,9 @@
+{
+  "cn_name": "三甲利定",
+  "en_name": "Trimeperidine",
+  "cas": "64-39-1",
+  "display_name": "三甲利定 | Trimeperidine | CAS 64-39-1",
+  "smiles": "CCC(=O)OC1(CC(N(CC1C)C)C)C2=CC=CC=C2",
+  "n_peaks": 7,
+  "solvent": "CDCl3"
+}

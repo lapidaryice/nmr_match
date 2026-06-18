@@ -1,5 +1,6 @@
 """Library builder: batch-process standards into feature cache."""
 
+import json
 from dataclasses import dataclass
 from pathlib import Path
 import logging
@@ -110,7 +111,21 @@ class LibraryBuilder:
         return result
 
     def _get_compound_name(self, path: Path) -> str:
-        """Extract compound name from directory path."""
+        """Extract compound name from directory path.
+
+        If metadata.json exists, uses its display_name field.
+        Otherwise falls back to the directory name.
+        """
+        meta_file = path / "metadata.json"
+        if meta_file.exists():
+            try:
+                with open(meta_file, "r", encoding="utf-8") as f:
+                    meta = json.load(f)
+                display = meta.get("display_name", "")
+                if display:
+                    return display
+            except (json.JSONDecodeError, OSError):
+                pass
         if self.build_config.compound_name_from == "dirname":
             return path.name
         return path.name
@@ -122,8 +137,22 @@ class LibraryBuilder:
         spectrum = registry.read(str(spec_path))
         spectrum.metadata["name"] = compound_name
 
+        # Merge metadata.json into spectrum metadata if present
+        meta_file = spec_path / "metadata.json"
+        if meta_file.exists():
+            try:
+                with open(meta_file, "r", encoding="utf-8") as f:
+                    extra = json.load(f)
+                spectrum.metadata.update(extra)
+            except (json.JSONDecodeError, OSError):
+                pass
+
         spectrum = self.pipeline.process(spectrum)
         fv = self.extractor.extract(spectrum)
         fv.source_metadata["name"] = compound_name
         fv.source_metadata["solvent"] = spectrum.params.get("solvent", "")
+        # Carry over all metadata to support display in GUI
+        for key in ("cn_name", "en_name", "cas", "display_name", "smiles"):
+            if key in spectrum.metadata:
+                fv.source_metadata[key] = spectrum.metadata[key]
         return fv, spectrum

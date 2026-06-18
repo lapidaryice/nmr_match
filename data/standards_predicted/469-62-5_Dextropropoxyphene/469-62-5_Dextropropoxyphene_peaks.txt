@@ -1,0 +1,12 @@
+Compound: 469-62-5_Dextropropoxyphene
+Solvent: CDCl3
+Predicted peaks: 7
+   Shift    Int  Mult           J(Hz)  Assignment
+------------------------------------------------------------
+   7.300   1.00  dd          8.0, 5.0  CH
+   4.596   0.20  s                  -  CH
+   3.004   0.10  m       7.0, 7.0, 7.0  CH
+   2.795   0.20  d                7.0  CH
+   2.599   0.20  q       7.0, 7.0, 7.0  CH
+   2.400   0.60  s                  -  CH
+   0.901   0.60  t           7.0, 7.0  CH

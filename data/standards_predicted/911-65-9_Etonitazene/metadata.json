@@ -1,0 +1,9 @@
+{
+  "cn_name": "依托尼秦",
+  "en_name": "Etonitazene",
+  "cas": "911-65-9",
+  "display_name": "依托尼秦 | Etonitazene | CAS 911-65-9",
+  "smiles": "CCN(CC)CCN1C2=C(C=C(C=C2)[N+](=O)[O-])N=C1CC3=CC=C(C=C3)OCC",
+  "n_peaks": 6,
+  "solvent": "CDCl3"
+}

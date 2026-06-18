@@ -1,0 +1,10 @@
+Compound: 28782-42-5_Difenoxin
+Solvent: CDCl3
+Predicted peaks: 5
+   Shift    Int  Mult           J(Hz)  Assignment
+------------------------------------------------------------
+   7.301   1.00  dd          8.0, 5.0  CH
+   3.301   0.13  t           7.0, 7.0  CH
+   2.801   0.40  t           7.0, 7.0  CH
+   2.502   0.07  s(br)              -  OH
+   2.302   0.27  t           7.0, 7.0  CH

@@ -1,0 +1,9 @@
+{
+  "cn_name": "醋氢可待因",
+  "en_name": "Acetyldihydrocodeine",
+  "cas": "3861-72-1",
+  "display_name": "醋氢可待因 | Acetyldihydrocodeine | CAS 3861-72-1",
+  "smiles": "CC(=O)O[C@H]1CC[C@H]2[C@H]3CC4=C5[C@]2([C@H]1OC5=C(C=C4)OC)CCN3C",
+  "n_peaks": 13,
+  "solvent": "CDCl3"
+}

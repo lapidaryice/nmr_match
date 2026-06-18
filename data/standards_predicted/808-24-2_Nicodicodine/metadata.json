@@ -1,0 +1,9 @@
+{
+  "cn_name": "烟氢可待因",
+  "en_name": "Nicodicodine",
+  "cas": "808-24-2",
+  "display_name": "烟氢可待因 | Nicodicodine | CAS 808-24-2",
+  "smiles": "CN1CC[C@]23[C@@H]4[C@H]1CC5=C2C(=C(C=C5)OC)O[C@H]3[C@H](CC4)OC(=O)C6=CN=CC=C6",
+  "n_peaks": 13,
+  "solvent": "CDCl3"
+}

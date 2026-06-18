@@ -1,0 +1,9 @@
+{
+  "cn_name": "诺匹哌酮",
+  "en_name": "Norpipanone",
+  "cas": "561-48-8",
+  "display_name": "诺匹哌酮 | Norpipanone | CAS 561-48-8",
+  "smiles": "CCC(=O)C(CCN1CCCCC1)(C2=CC=CC=C2)C3=CC=CC=C3",
+  "n_peaks": 6,
+  "solvent": "CDCl3"
+}

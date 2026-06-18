@@ -1,0 +1,9 @@
+{
+  "cn_name": "倍醋美沙多",
+  "en_name": "Betacetylmethadol",
+  "cas": "17199-59-6",
+  "display_name": "倍醋美沙多 | Betacetylmethadol | CAS 17199-59-6",
+  "smiles": "CC[C@@H](C(C[C@@H](C)N(C)C)(C1=CC=CC=C1)C2=CC=CC=C2)OC(=O)C",
+  "n_peaks": 8,
+  "solvent": "CDCl3"
+}

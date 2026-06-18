@@ -1,0 +1,9 @@
+{
+  "cn_name": "美托酮",
+  "en_name": "Metopon",
+  "cas": "143-52-2",
+  "display_name": "美托酮 | Metopon | CAS 143-52-2",
+  "smiles": "C[C@]12C(=O)CC[C@@H]3[C@]14CCN([C@@H]3CC5=C4C(=C(C=C5)O)O2)C",
+  "n_peaks": 10,
+  "solvent": "CDCl3"
+}

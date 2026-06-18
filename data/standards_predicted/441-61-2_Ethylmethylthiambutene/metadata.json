@@ -1,0 +1,9 @@
+{
+  "cn_name": "乙甲噻丁",
+  "en_name": "Ethylmethylthiambutene",
+  "cas": "441-61-2",
+  "display_name": "乙甲噻丁 | Ethylmethylthiambutene | CAS 441-61-2",
+  "smiles": "CCN(C)C(C)C=C(C1=CC=CS1)C2=CC=CS2",
+  "n_peaks": 7,
+  "solvent": "CDCl3"
+}

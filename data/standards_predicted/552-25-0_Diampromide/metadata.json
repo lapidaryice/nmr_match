@@ -1,0 +1,9 @@
+{
+  "cn_name": "地恩丙胺",
+  "en_name": "Diampromide",
+  "cas": "552-25-0",
+  "display_name": "地恩丙胺 | Diampromide | CAS 552-25-0",
+  "smiles": "CCC(=O)N(CC(C)N(C)CCC1=CC=CC=C1)C2=CC=CC=C2",
+  "n_peaks": 8,
+  "solvent": "CDCl3"
+}

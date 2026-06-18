@@ -1,0 +1,9 @@
+{
+  "cn_name": "羟哌替啶",
+  "en_name": "Hydroxypethidine",
+  "cas": "468-56-4",
+  "display_name": "羟哌替啶 | Hydroxypethidine | CAS 468-56-4",
+  "smiles": "CCOC(=O)C1(CCN(CC1)C)C2=CC(=CC=C2)O",
+  "n_peaks": 7,
+  "solvent": "CDCl3"
+}

@@ -1,0 +1,9 @@
+{
+  "cn_name": "依托利定",
+  "en_name": "Etoxeridine",
+  "cas": "469-82-9",
+  "display_name": "依托利定 | Etoxeridine | CAS 469-82-9",
+  "smiles": "CCOC(=O)C1(CCN(CC1)CCOCCO)C2=CC=CC=C2",
+  "n_peaks": 8,
+  "solvent": "CDCl3"
+}

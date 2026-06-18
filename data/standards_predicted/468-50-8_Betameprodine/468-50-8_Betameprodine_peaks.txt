@@ -1,0 +1,12 @@
+Compound: 468-50-8_Betameprodine
+Solvent: CDCl3
+Predicted peaks: 7
+   Shift    Int  Mult           J(Hz)  Assignment
+------------------------------------------------------------
+   7.298   0.83  dd          8.0, 5.0  CH
+   3.004   0.17  m       7.0, 7.0, 7.0  CH
+   2.798   0.67  d                7.0  CH
+   2.601   0.67  t           7.0, 7.0  CH
+   2.404   0.50  s                  -  CH
+   1.301   0.33  m       7.0, 7.0, 7.0  CH
+   0.901   1.00  t           7.0, 7.0  CH

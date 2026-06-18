@@ -1,0 +1,9 @@
+{
+  "cn_name": "普罗庚嗪",
+  "en_name": "Proheptazine",
+  "cas": "77-14-5",
+  "display_name": "普罗庚嗪 | Proheptazine | CAS 77-14-5",
+  "smiles": "CCC(=O)OC1(CCCN(CC1C)C)C2=CC=CC=C2",
+  "n_peaks": 7,
+  "solvent": "CDCl3"
+}

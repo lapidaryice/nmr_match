@@ -1,0 +1,9 @@
+{
+  "cn_name": "非那佐辛",
+  "en_name": "Phenazocine",
+  "cas": "127-35-5",
+  "display_name": "非那佐辛 | Phenazocine | CAS 127-35-5",
+  "smiles": "CC1C2CC3=C(C1(CCN2CCC4=CC=CC=C4)C)C=C(C=C3)O",
+  "n_peaks": 10,
+  "solvent": "CDCl3"
+}

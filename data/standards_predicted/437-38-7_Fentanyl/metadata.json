@@ -1,0 +1,9 @@
+{
+  "cn_name": "芬太尼 *",
+  "en_name": "Fentanyl",
+  "cas": "437-38-7",
+  "display_name": "芬太尼 * | Fentanyl | CAS 437-38-7",
+  "smiles": "CCC(=O)N(C1CCN(CC1)CCC2=CC=CC=C2)C3=CC=CC=C3",
+  "n_peaks": 8,
+  "solvent": "CDCl3"
+}

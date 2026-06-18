@@ -1,0 +1,9 @@
+{
+  "cn_name": "美沙酮中间体",
+  "en_name": "Methadone Intermediate",
+  "cas": "125-79-1",
+  "display_name": "美沙酮中间体 | Methadone Intermediate | CAS 125-79-1",
+  "smiles": "CC(CC(C#N)(C1=CC=CC=C1)C2=CC=CC=C2)N(C)C",
+  "n_peaks": 5,
+  "solvent": "CDCl3"
+}

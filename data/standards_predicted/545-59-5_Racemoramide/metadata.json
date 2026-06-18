@@ -1,0 +1,9 @@
+{
+  "cn_name": "消旋吗拉胺",
+  "en_name": "Racemoramide",
+  "cas": "545-59-5",
+  "display_name": "消旋吗拉胺 | Racemoramide | CAS 545-59-5",
+  "smiles": "CC(CN1CCOCC1)C(C2=CC=CC=C2)(C3=CC=CC=C3)C(=O)N4CCCC4",
+  "n_peaks": 7,
+  "solvent": "CDCl3"
+}

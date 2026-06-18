@@ -1,0 +1,9 @@
+{
+  "cn_name": "倍他罗定",
+  "en_name": "Betaprodine",
+  "cas": "468-59-7",
+  "display_name": "倍他罗定 | Betaprodine | CAS 468-59-7",
+  "smiles": "CCC(=O)O[C@@]1(CCN(C[C@H]1C)C)C2=CC=CC=C2",
+  "n_peaks": 6,
+  "solvent": "CDCl3"
+}

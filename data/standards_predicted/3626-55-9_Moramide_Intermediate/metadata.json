@@ -1,0 +1,9 @@
+{
+  "cn_name": "吗拉胺中间体",
+  "en_name": "Moramide Intermediate",
+  "cas": "3626-55-9",
+  "display_name": "吗拉胺中间体 | Moramide Intermediate | CAS 3626-55-9",
+  "smiles": "CC(CN1CCOCC1)C(C2=CC=CC=C2)(C3=CC=CC=C3)C(=O)O",
+  "n_peaks": 7,
+  "solvent": "CDCl3"
+}

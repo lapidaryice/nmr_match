@@ -1,0 +1,9 @@
+{
+  "cn_name": "羟考酮 *",
+  "en_name": "Oxycodone",
+  "cas": "76-42-5",
+  "display_name": "羟考酮 * | Oxycodone | CAS 76-42-5",
+  "smiles": "CN1CC[C@]23[C@@H]4C(=O)CC[C@]2([C@H]1CC5=C3C(=C(C=C5)OC)O4)O",
+  "n_peaks": 10,
+  "solvent": "CDCl3"
+}

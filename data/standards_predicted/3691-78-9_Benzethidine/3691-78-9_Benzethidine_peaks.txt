@@ -1,0 +1,12 @@
+Compound: 3691-78-9_Benzethidine
+Solvent: CDCl3
+Predicted peaks: 7
+   Shift    Int  Mult           J(Hz)  Assignment
+------------------------------------------------------------
+   7.299   1.00  dd          8.0, 5.0  CH
+   5.802   0.20  s                  -  CH
+   3.798   0.40  q       7.0, 7.0, 7.0  CH
+   3.096   0.20  t           7.0, 7.0  CH
+   2.794   0.40  t           7.0, 7.0  CH
+   2.296   0.40  t           7.0, 7.0  CH
+   1.202   0.30  t           7.0, 7.0  CH

@@ -1,0 +1,9 @@
+{
+  "cn_name": "双氢可待因 *",
+  "en_name": "Dihydrocodeine",
+  "cas": "125-28-0",
+  "display_name": "双氢可待因 * | Dihydrocodeine | CAS 125-28-0",
+  "smiles": "CN1CC[C@]23[C@@H]4[C@H]1CC5=C2C(=C(C=C5)OC)O[C@H]3[C@H](CC4)O",
+  "n_peaks": 13,
+  "solvent": "CDCl3"
+}

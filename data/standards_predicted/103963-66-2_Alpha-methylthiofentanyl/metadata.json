@@ -1,0 +1,9 @@
+{
+  "cn_name": "阿法甲基硫代芬太尼",
+  "en_name": "Alpha-methylthiofentanyl",
+  "cas": "103963-66-2",
+  "display_name": "阿法甲基硫代芬太尼 | Alpha-methylthiofentanyl | CAS 103963-66-2",
+  "smiles": "CCC(=O)N(C1CCN(CC1)C(C)CC2=CC=CS2)C3=CC=CC=C3",
+  "n_peaks": 9,
+  "solvent": "CDCl3"
+}

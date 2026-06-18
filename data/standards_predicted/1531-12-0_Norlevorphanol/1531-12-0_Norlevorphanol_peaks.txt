@@ -1,0 +1,14 @@
+Compound: 1531-12-0_Norlevorphanol
+Solvent: CDCl3
+Predicted peaks: 9
+   Shift    Int  Mult           J(Hz)  Assignment
+------------------------------------------------------------
+   7.300   0.50  s                  -  CH
+   5.497   0.17  s(br)              -  OH
+   4.198   0.17  m       7.0, 7.0, 7.0  CH
+   3.301   0.33  d                7.0  CH
+   2.795   0.33  dt      8.0, 5.0, 5.0  CH
+   2.701   0.17  dt      8.0, 5.0, 5.0  CH
+   2.300   0.67  t           7.0, 7.0  CH
+   1.301   1.00  dt      8.0, 5.0, 5.0  CH
+   1.200   0.17  s(br)              -  NH

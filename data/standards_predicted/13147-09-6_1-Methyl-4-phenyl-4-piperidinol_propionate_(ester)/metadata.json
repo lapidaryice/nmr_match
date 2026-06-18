@@ -1,0 +1,9 @@
+{
+  "cn_name": "1 - 甲基 - 4 - 苯基 - 4 - 哌啶丙酸酯",
+  "en_name": "1-Methyl-4-phenyl-4-piperidinol propionate (ester)",
+  "cas": "13147-09-6",
+  "display_name": "1 - 甲基 - 4 - 苯基 - 4 - 哌啶丙酸酯 | 1-Methyl-4-phenyl-4-piperidinol propionate (ester) | CAS 13147-09-6",
+  "smiles": "CCC(=O)OC1(CCN(CC1)C)C2=CC=CC=C2",
+  "n_peaks": 5,
+  "solvent": "CDCl3"
+}

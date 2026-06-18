@@ -1,0 +1,14 @@
+Compound: 2183-56-4_Hydromorphinol
+Solvent: CDCl3
+Predicted peaks: 9
+   Shift    Int  Mult           J(Hz)  Assignment
+------------------------------------------------------------
+   7.300   0.50  d                7.0  CH
+   5.501   0.50  s(br)              -  CH
+   4.499   0.50  m       7.0, 7.0, 7.0  CH
+   3.302   0.50  d                7.0  CH
+   2.797   0.50  t           7.0, 7.0  CH
+   2.501   0.50  s(br)              -  OH
+   2.402   0.75  s                  -  CH
+   2.301   0.50  t           7.0, 7.0  CH
+   1.600   1.00  dt      8.0, 5.0, 5.0  CH

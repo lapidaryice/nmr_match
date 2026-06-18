@@ -1,0 +1,9 @@
+{
+  "cn_name": "醋托啡",
+  "en_name": "Acetorphine",
+  "cas": "25333-77-1",
+  "display_name": "醋托啡 | Acetorphine | CAS 25333-77-1",
+  "smiles": "CCC[C@](C)([C@H]1C[C@@]23C=C[C@@]1([C@H]4[C@@]25CCN([C@@H]3CC6=C5C(=C(C=C6)OC(=O)C)O4)C)OC)O",
+  "n_peaks": 15,
+  "solvent": "CDCl3"
+}

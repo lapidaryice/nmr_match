@@ -1,0 +1,9 @@
+{
+  "cn_name": "呋替啶",
+  "en_name": "Furethidine",
+  "cas": "2385-81-5",
+  "display_name": "呋替啶 | Furethidine | CAS 2385-81-5",
+  "smiles": "CCOC(=O)C1(CCN(CC1)CCOCC2CCCO2)C3=CC=CC=C3",
+  "n_peaks": 9,
+  "solvent": "CDCl3"
+}

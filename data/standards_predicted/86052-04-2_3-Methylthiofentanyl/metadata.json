@@ -1,0 +1,9 @@
+{
+  "cn_name": "3 - 甲基硫代芬太尼",
+  "en_name": "3-Methylthiofentanyl",
+  "cas": "86052-04-2",
+  "display_name": "3 - 甲基硫代芬太尼 | 3-Methylthiofentanyl | CAS 86052-04-2",
+  "smiles": "CCC(=O)N(C1CCN(CC1C)CCC2=CC=CS2)C3=CC=CC=C3",
+  "n_peaks": 10,
+  "solvent": "CDCl3"
+}

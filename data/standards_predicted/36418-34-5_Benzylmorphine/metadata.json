@@ -1,0 +1,9 @@
+{
+  "cn_name": "苄吗啡",
+  "en_name": "Benzylmorphine",
+  "cas": "36418-34-5",
+  "display_name": "苄吗啡 | Benzylmorphine | CAS 36418-34-5",
+  "smiles": "CN1CC[C@]23[C@@H]4[C@H]1CC5=C2C(=C(C=C5)OCC6=CC=CC=C6)O[C@H]3[C@H](C=C4)O.CS(=O)(=O)O",
+  "n_peaks": 13,
+  "solvent": "CDCl3"
+}

@@ -1,0 +1,9 @@
+{
+  "cn_name": "去甲美沙酮",
+  "en_name": "Normethadone",
+  "cas": "467-85-6",
+  "display_name": "去甲美沙酮 | Normethadone | CAS 467-85-6",
+  "smiles": "CCC(=O)C(CCN(C)C)(C1=CC=CC=C1)C2=CC=CC=C2",
+  "n_peaks": 6,
+  "solvent": "CDCl3"
+}

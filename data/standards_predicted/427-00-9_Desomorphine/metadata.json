@@ -1,0 +1,9 @@
+{
+  "cn_name": "地索吗啡",
+  "en_name": "Desomorphine",
+  "cas": "427-00-9",
+  "display_name": "地索吗啡 | Desomorphine | CAS 427-00-9",
+  "smiles": "CN1CC[C@]23[C@@H]4[C@H]1CC5=C2C(=C(C=C5)O)O[C@H]3CCC4",
+  "n_peaks": 11,
+  "solvent": "CDCl3"
+}

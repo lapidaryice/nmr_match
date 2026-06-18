@@ -1,0 +1,9 @@
+{
+  "cn_name": "吗啡甲溴化物",
+  "en_name": "Morphine Methobromide",
+  "cas": "125-23-5",
+  "display_name": "吗啡甲溴化物 | Morphine Methobromide | CAS 125-23-5",
+  "smiles": "C[N+]1(CC[C@]23[C@@H]4[C@H]1CC5=C2C(=C(C=C5)O)O[C@H]3[C@H](C=C4)O)C.[Br-]",
+  "n_peaks": 11,
+  "solvent": "CDCl3"
+}

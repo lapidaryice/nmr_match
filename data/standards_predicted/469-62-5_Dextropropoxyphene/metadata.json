@@ -1,0 +1,9 @@
+{
+  "cn_name": "右丙氧芬 *",
+  "en_name": "Dextropropoxyphene",
+  "cas": "469-62-5",
+  "display_name": "右丙氧芬 * | Dextropropoxyphene | CAS 469-62-5",
+  "smiles": "CCC(=O)O[C@](CC1=CC=CC=C1)(C2=CC=CC=C2)[C@H](C)CN(C)C",
+  "n_peaks": 7,
+  "solvent": "CDCl3"
+}

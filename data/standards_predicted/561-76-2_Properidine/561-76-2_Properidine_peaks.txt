@@ -1,0 +1,11 @@
+Compound: 561-76-2_Properidine
+Solvent: CDCl3
+Predicted peaks: 6
+   Shift    Int  Mult           J(Hz)  Assignment
+------------------------------------------------------------
+   7.300   0.83  dd          8.0, 5.0  CH
+   4.205   0.17  m       7.0, 7.0, 7.0  CH
+   2.792   0.67  t           7.0, 7.0  CH
+   2.396   0.50  s                  -  CH
+   2.298   0.67  t           7.0, 7.0  CH
+   1.199   1.00  d                7.0  CH

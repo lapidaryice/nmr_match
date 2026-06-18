@@ -1,0 +1,9 @@
+{
+  "cn_name": "倍他羟基 - 3 - 甲基芬太尼",
+  "en_name": "Beta-hydroxy-3-methylfentanyl",
+  "cas": "78995-14-9",
+  "display_name": "倍他羟基 - 3 - 甲基芬太尼 | Beta-hydroxy-3-methylfentanyl | CAS 78995-14-9",
+  "smiles": "CCC(=O)N(C1CCN(CC1C)CC(C2=CC=CC=C2)O)C3=CC=CC=C3",
+  "n_peaks": 10,
+  "solvent": "CDCl3"
+}

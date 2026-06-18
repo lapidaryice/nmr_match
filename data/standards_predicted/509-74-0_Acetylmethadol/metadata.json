@@ -1,0 +1,9 @@
+{
+  "cn_name": "醋美沙多",
+  "en_name": "Acetylmethadol",
+  "cas": "509-74-0",
+  "display_name": "醋美沙多 | Acetylmethadol | CAS 509-74-0",
+  "smiles": "CCC(C(CC(C)N(C)C)(C1=CC=CC=C1)C2=CC=CC=C2)OC(=O)C",
+  "n_peaks": 8,
+  "solvent": "CDCl3"
+}

@@ -1,0 +1,17 @@
+Compound: 509-56-8_Methyldihydromorphine
+Solvent: CDCl3
+Predicted peaks: 12
+   Shift    Int  Mult           J(Hz)  Assignment
+------------------------------------------------------------
+   7.302   0.67  d                7.0  CH
+   5.502   0.67  s(br)              -  CH
+   4.198   0.33  dt      8.0, 5.0, 5.0  CH
+   3.307   0.67  d                7.0  CH
+   2.797   0.67  t           7.0, 7.0  CH
+   2.709   0.33  dt      8.0, 5.0, 5.0  CH
+   2.496   0.33  s(br)              -  OH
+   2.403   1.00  s                  -  CH
+   2.301   0.67  t           7.0, 7.0  CH
+   1.601   0.67  t           7.0, 7.0  CH
+   1.300   0.67  dt      8.0, 5.0, 5.0  CH
+   1.202   1.00  s                  -  CH

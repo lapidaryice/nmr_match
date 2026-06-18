@@ -1,0 +1,9 @@
+{
+  "cn_name": "哌替啶中间体 B",
+  "en_name": "Pethidine Intermediate B",
+  "cas": "77-17-8",
+  "display_name": "哌替啶中间体 B | Pethidine Intermediate B | CAS 77-17-8",
+  "smiles": "CCOC(=O)C1(CCNCC1)C2=CC=CC=C2",
+  "n_peaks": 5,
+  "solvent": "CDCl3"
+}

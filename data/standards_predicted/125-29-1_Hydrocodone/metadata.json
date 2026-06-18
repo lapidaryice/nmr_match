@@ -1,0 +1,9 @@
+{
+  "cn_name": "氢可酮 *",
+  "en_name": "Hydrocodone",
+  "cas": "125-29-1",
+  "display_name": "氢可酮 * | Hydrocodone | CAS 125-29-1",
+  "smiles": "CN1CC[C@]23[C@@H]4[C@H]1CC5=C2C(=C(C=C5)OC)O[C@H]3C(=O)CC4",
+  "n_peaks": 10,
+  "solvent": "CDCl3"
+}

@@ -1,0 +1,10 @@
+Compound: 13147-09-6_1-Methyl-4-phenyl-4-piperidinol_propionate_(ester)
+Solvent: CDCl3
+Predicted peaks: 5
+   Shift    Int  Mult           J(Hz)  Assignment
+------------------------------------------------------------
+   7.302   0.83  dd          8.0, 5.0  CH
+   2.797   0.67  t           7.0, 7.0  CH
+   2.600   1.00  q       7.0, 7.0, 7.0  CH
+   2.402   0.50  s                  -  CH
+   0.900   0.50  t           7.0, 7.0  CH

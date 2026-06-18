@@ -1,0 +1,12 @@
+Compound: 441-61-2_Ethylmethylthiambutene
+Solvent: CDCl3
+Predicted peaks: 7
+   Shift    Int  Mult           J(Hz)  Assignment
+------------------------------------------------------------
+   7.800   0.33  d                7.0  CH
+   7.300   0.67  dd          8.0, 5.0  CH
+   5.599   0.17  d                7.0  CH
+   3.199   0.17  m       7.0, 7.0, 7.0  CH
+   2.800   0.33  q       7.0, 7.0, 7.0  CH
+   2.403   0.50  s                  -  CH
+   0.900   1.00  t           7.0, 7.0  CH

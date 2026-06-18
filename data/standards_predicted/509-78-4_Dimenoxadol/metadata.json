@@ -1,0 +1,9 @@
+{
+  "cn_name": "地美沙多",
+  "en_name": "Dimenoxadol",
+  "cas": "509-78-4",
+  "display_name": "地美沙多 | Dimenoxadol | CAS 509-78-4",
+  "smiles": "CCOC(C1=CC=CC=C1)(C2=CC=CC=C2)C(=O)OCCN(C)C",
+  "n_peaks": 5,
+  "solvent": "CDCl3"
+}

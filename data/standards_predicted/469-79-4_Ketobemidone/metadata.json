@@ -1,0 +1,9 @@
+{
+  "cn_name": "凯托米酮",
+  "en_name": "Ketobemidone",
+  "cas": "469-79-4",
+  "display_name": "凯托米酮 | Ketobemidone | CAS 469-79-4",
+  "smiles": "CCC(=O)C1(CCN(CC1)C)C2=CC(=CC=C2)O",
+  "n_peaks": 6,
+  "solvent": "CDCl3"
+}

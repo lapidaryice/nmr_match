@@ -1,0 +1,870 @@
+{
+  "total": 123,
+  "ok": 118,
+  "no_smiles": 5,
+  "no_peaks": 0,
+  "errors": 0,
+  "details": [
+    {
+      "cn": "醋托啡",
+      "en": "Acetorphine",
+      "cas": "25333-77-1",
+      "status": "ok",
+      "peaks": 15
+    },
+    {
+      "cn": "乙酰阿法甲基芬太尼",
+      "en": "Acetyl-alpha-methylfentanyl",
+      "cas": "101860-00-8",
+      "status": "ok",
+      "peaks": 8
+    },
+    {
+      "cn": "醋美沙多",
+      "en": "Acetylmethadol",
+      "cas": "509-74-0",
+      "status": "ok",
+      "peaks": 8
+    },
+    {
+      "cn": "阿芬太尼",
+      "en": "Alfentanil",
+      "cas": "71195-58-9",
+      "status": "ok",
+      "peaks": 8
+    },
+    {
+      "cn": "烯丙罗定",
+      "en": "Allylprodine",
+      "cas": "25384-17-2",
+      "status": "ok",
+      "peaks": 8
+    },
+    {
+      "cn": "阿醋美沙多",
+      "en": "Alphacetylmethadol",
+      "cas": "17199-58-5",
+      "status": "ok",
+      "peaks": 8
+    },
+    {
+      "cn": "阿法美罗定",
+      "en": "Alphameprodine",
+      "cas": "468-51-9",
+      "status": "ok",
+      "peaks": 7
+    },
+    {
+      "cn": "阿法美沙多",
+      "en": "Alphamethadol",
+      "cas": "17199-54-1",
+      "status": "ok",
+      "peaks": 8
+    },
+    {
+      "cn": "阿法甲基芬太尼",
+      "en": "Alpha-methylfentanyl",
+      "cas": "79704-88-4",
+      "status": "ok",
+      "peaks": 8
+    },
+    {
+      "cn": "阿法甲基硫代芬太尼",
+      "en": "Alpha-methylthiofentanyl",
+      "cas": "103963-66-2",
+      "status": "ok",
+      "peaks": 9
+    },
+    {
+      "cn": "阿法罗定",
+      "en": "Alphaprodine",
+      "cas": "77-20-3",
+      "status": "ok",
+      "peaks": 6
+    },
+    {
+      "cn": "阿尼利定",
+      "en": "Anileridine",
+      "cas": "144-14-9",
+      "status": "ok",
+      "peaks": 6
+    },
+    {
+      "cn": "苄替啶",
+      "en": "Benzethidine",
+      "cas": "3691-78-9",
+      "status": "ok",
+      "peaks": 7
+    },
+    {
+      "cn": "苄吗啡",
+      "en": "Benzylmorphine",
+      "cas": "36418-34-5",
+      "status": "ok",
+      "peaks": 13
+    },
+    {
+      "cn": "倍醋美沙多",
+      "en": "Betacetylmethadol",
+      "cas": "17199-59-6",
+      "status": "ok",
+      "peaks": 8
+    },
+    {
+      "cn": "倍他羟基芬太尼",
+      "en": "Beta-hydroxyfentanyl",
+      "cas": "78995-10-5",
+      "status": "ok",
+      "peaks": 9
+    },
+    {
+      "cn": "倍他羟基 - 3 - 甲基芬太尼",
+      "en": "Beta-hydroxy-3-methylfentanyl",
+      "cas": "78995-14-9",
+      "status": "ok",
+      "peaks": 10
+    },
+    {
+      "cn": "倍他美罗定",
+      "en": "Betameprodine",
+      "cas": "468-50-8",
+      "status": "ok",
+      "peaks": 7
+    },
+    {
+      "cn": "倍他美沙多",
+      "en": "Betamethadol",
+      "cas": "17199-55-2",
+      "status": "ok",
+      "peaks": 8
+    },
+    {
+      "cn": "倍他罗定",
+      "en": "Betaprodine",
+      "cas": "468-59-7",
+      "status": "ok",
+      "peaks": 6
+    },
+    {
+      "cn": "贝齐米特",
+      "en": "Bezitramide",
+      "cas": "15301-48-1",
+      "status": "ok",
+      "peaks": 6
+    },
+    {
+      "cn": "大麻和大麻树脂与大麻浸膏和酊",
+      "en": "Cannabis and Cannabis Resin and Extracts and Tinctures of Cannabis",
+      "cas": "8063-14-76465-30-1",
+      "status": "no_smiles",
+      "peaks": 0
+    },
+    {
+      "cn": "氯尼他秦",
+      "en": "Clonitazene",
+      "cas": "3861-76-5",
+      "status": "ok",
+      "peaks": 5
+    },
+    {
+      "cn": "古柯叶",
+      "en": "Coca Leaf",
+      "cas": "",
+      "status": "no_smiles",
+      "peaks": 0
+    },
+    {
+      "cn": "可卡因 *",
+      "en": "Cocaine",
+      "cas": "50-36-2",
+      "status": "ok",
+      "peaks": 8
+    },
+    {
+      "cn": "可多克辛",
+      "en": "Codoxime",
+      "cas": "7125-76-0",
+      "status": "ok",
+      "peaks": 12
+    },
+    {
+      "cn": "罂粟浓缩物 *",
+      "en": "Concentrate of Poppy Straw",
+      "cas": "",
+      "status": "no_smiles",
+      "peaks": 0
+    },
+    {
+      "cn": "地索吗啡",
+      "en": "Desomorphine",
+      "cas": "427-00-9",
+      "status": "ok",
+      "peaks": 11
+    },
+    {
+      "cn": "右吗拉胺",
+      "en": "Dextromoramide",
+      "cas": "357-56-2",
+      "status": "ok",
+      "peaks": 7
+    },
+    {
+      "cn": "地恩丙胺",
+      "en": "Diampromide",
+      "cas": "552-25-0",
+      "status": "ok",
+      "peaks": 8
+    },
+    {
+      "cn": "二乙噻丁",
+      "en": "Diethylthiambutene",
+      "cas": "86-14-6",
+      "status": "ok",
+      "peaks": 6
+    },
+    {
+      "cn": "地芬诺辛",
+      "en": "Difenoxin",
+      "cas": "28782-42-5",
+      "status": "ok",
+      "peaks": 5
+    },
+    {
+      "cn": "二氢埃托啡 *",
+      "en": "Dihydroetorphine",
+      "cas": "14357-76-7",
+      "status": "ok",
+      "peaks": 13
+    },
+    {
+      "cn": "双氢吗啡",
+      "en": "Dihydromorphine",
+      "cas": "509-60-4",
+      "status": "ok",
+      "peaks": 12
+    },
+    {
+      "cn": "地美沙多",
+      "en": "Dimenoxadol",
+      "cas": "509-78-4",
+      "status": "ok",
+      "peaks": 5
+    },
+    {
+      "cn": "地美庚醇",
+      "en": "Dimepheptanol",
+      "cas": "545-90-4",
+      "status": "ok",
+      "peaks": 8
+    },
+    {
+      "cn": "二甲噻丁",
+      "en": "Dimethylthiambutene",
+      "cas": "524-84-5",
+      "status": "ok",
+      "peaks": 6
+    },
+    {
+      "cn": "吗苯丁酯",
+      "en": "Dioxaphetyl Butyrate",
+      "cas": "467-86-7",
+      "status": "ok",
+      "peaks": 6
+    },
+    {
+      "cn": "地芬诺酯 *",
+      "en": "Diphenoxylate",
+      "cas": "915-30-0",
+      "status": "ok",
+      "peaks": 6
+    },
+    {
+      "cn": "地匹哌酮",
+      "en": "Dipipanone",
+      "cas": "467-83-4",
+      "status": "ok",
+      "peaks": 7
+    },
+    {
+      "cn": "羟蒂巴酚",
+      "en": "Drotebanol",
+      "cas": "3176-03-02",
+      "status": "ok",
+      "peaks": 11
+    },
+    {
+      "cn": "芽子碱",
+      "en": "Ecgonine",
+      "cas": "481-37-8",
+      "status": "ok",
+      "peaks": 7
+    },
+    {
+      "cn": "乙甲噻丁",
+      "en": "Ethylmethylthiambutene",
+      "cas": "441-61-2",
+      "status": "ok",
+      "peaks": 7
+    },
+    {
+      "cn": "依托尼秦",
+      "en": "Etonitazene",
+      "cas": "911-65-9",
+      "status": "ok",
+      "peaks": 6
+    },
+    {
+      "cn": "埃托啡",
+      "en": "Etorphine",
+      "cas": "14521-96-1",
+      "status": "ok",
+      "peaks": 14
+    },
+    {
+      "cn": "依托利定",
+      "en": "Etoxeridine",
+      "cas": "469-82-9",
+      "status": "ok",
+      "peaks": 8
+    },
+    {
+      "cn": "芬太尼 *",
+      "en": "Fentanyl",
+      "cas": "437-38-7",
+      "status": "ok",
+      "peaks": 8
+    },
+    {
+      "cn": "呋替啶",
+      "en": "Furethidine",
+      "cas": "2385-81-5",
+      "status": "ok",
+      "peaks": 9
+    },
+    {
+      "cn": "海洛因",
+      "en": "Heroin",
+      "cas": "561-27-3",
+      "status": "ok",
+      "peaks": 11
+    },
+    {
+      "cn": "氢可酮 *",
+      "en": "Hydrocodone",
+      "cas": "125-29-1",
+      "status": "ok",
+      "peaks": 10
+    },
+    {
+      "cn": "氢吗啡醇",
+      "en": "Hydromorphinol",
+      "cas": "2183-56-4",
+      "status": "ok",
+      "peaks": 9
+    },
+    {
+      "cn": "氢吗啡酮 *",
+      "en": "Hydromorphone",
+      "cas": "466-99-9",
+      "status": "ok",
+      "peaks": 10
+    },
+    {
+      "cn": "羟哌替啶",
+      "en": "Hydroxypethidine",
+      "cas": "468-56-4",
+      "status": "ok",
+      "peaks": 7
+    },
+    {
+      "cn": "异美沙酮",
+      "en": "Isomethadone",
+      "cas": "466-40-0",
+      "status": "ok",
+      "peaks": 6
+    },
+    {
+      "cn": "凯托米酮",
+      "en": "Ketobemidone",
+      "cas": "469-79-4",
+      "status": "ok",
+      "peaks": 6
+    },
+    {
+      "cn": "左美沙芬",
+      "en": "Levomethorphan",
+      "cas": "125-70-2",
+      "status": "ok",
+      "peaks": 9
+    },
+    {
+      "cn": "左吗拉胺",
+      "en": "Levomoramide",
+      "cas": "5666-11-05",
+      "status": "ok",
+      "peaks": 7
+    },
+    {
+      "cn": "左芬啡烷",
+      "en": "Levophenacylmorphan",
+      "cas": "10061-32-2",
+      "status": "ok",
+      "peaks": 9
+    },
+    {
+      "cn": "左啡诺",
+      "en": "Levorphanol",
+      "cas": "1977-07-06",
+      "status": "ok",
+      "peaks": 9
+    },
+    {
+      "cn": "美他佐辛",
+      "en": "Metazocine",
+      "cas": "3734-52-9",
+      "status": "ok",
+      "peaks": 10
+    },
+    {
+      "cn": "美沙酮 *",
+      "en": "Methadone",
+      "cas": "76-99-3",
+      "status": "ok",
+      "peaks": 6
+    },
+    {
+      "cn": "美沙酮中间体",
+      "en": "Methadone Intermediate",
+      "cas": "125-79-1",
+      "status": "ok",
+      "peaks": 5
+    },
+    {
+      "cn": "甲地索啡",
+      "en": "Methyldesorphine",
+      "cas": "16008-36-0",
+      "status": "ok",
+      "peaks": 12
+    },
+    {
+      "cn": "甲二氢吗啡",
+      "en": "Methyldihydromorphine",
+      "cas": "509-56-8",
+      "status": "ok",
+      "peaks": 12
+    },
+    {
+      "cn": "3 - 甲基芬太尼",
+      "en": "3-Methylfentanyl",
+      "cas": "42045-86-3",
+      "status": "ok",
+      "peaks": 9
+    },
+    {
+      "cn": "3 - 甲基硫代芬太尼",
+      "en": "3-Methylthiofentanyl",
+      "cas": "86052-04-2",
+      "status": "ok",
+      "peaks": 10
+    },
+    {
+      "cn": "美托酮",
+      "en": "Metopon",
+      "cas": "143-52-2",
+      "status": "ok",
+      "peaks": 10
+    },
+    {
+      "cn": "吗拉胺中间体",
+      "en": "Moramide Intermediate",
+      "cas": "3626-55-9",
+      "status": "ok",
+      "peaks": 7
+    },
+    {
+      "cn": "吗哌利定",
+      "en": "Morpheridine",
+      "cas": "469-81-8",
+      "status": "ok",
+      "peaks": 6
+    },
+    {
+      "cn": "吗啡 *",
+      "en": "Morphine",
+      "cas": "57-27-2",
+      "status": "ok",
+      "peaks": 11
+    },
+    {
+      "cn": "吗啡甲溴化物",
+      "en": "Morphine Methobromide",
+      "cas": "125-23-5",
+      "status": "ok",
+      "peaks": 11
+    },
+    {
+      "cn": "吗啡 - N - 氧化物",
+      "en": "Morphine-N-oxide",
+      "cas": "639-46-3",
+      "status": "ok",
+      "peaks": 11
+    },
+    {
+      "cn": "1 - 甲基 - 4 - 苯基 - 4 - 哌啶丙酸酯",
+      "en": "1-Methyl-4-phenyl-4-piperidinol propionate (ester)",
+      "cas": "13147-09-6",
+      "status": "ok",
+      "peaks": 5
+    },
+    {
+      "cn": "麦罗啡",
+      "en": "Myrophine",
+      "cas": "467-18-5",
+      "status": "ok",
+      "peaks": 14
+    },
+    {
+      "cn": "尼可吗啡",
+      "en": "Nicomorphine",
+      "cas": "639-48-5",
+      "status": "ok",
+      "peaks": 11
+    },
+    {
+      "cn": "诺美沙多",
+      "en": "Noracymethadol",
+      "cas": "1477-39-0",
+      "status": "ok",
+      "peaks": 9
+    },
+    {
+      "cn": "去甲左啡诺",
+      "en": "Norlevorphanol",
+      "cas": "1531-12-0",
+      "status": "ok",
+      "peaks": 9
+    },
+    {
+      "cn": "去甲美沙酮",
+      "en": "Normethadone",
+      "cas": "467-85-6",
+      "status": "ok",
+      "peaks": 6
+    },
+    {
+      "cn": "去甲吗啡",
+      "en": "Normorphine",
+      "cas": "466-97-7",
+      "status": "ok",
+      "peaks": 11
+    },
+    {
+      "cn": "诺匹哌酮",
+      "en": "Norpipanone",
+      "cas": "561-48-8",
+      "status": "ok",
+      "peaks": 6
+    },
+    {
+      "cn": "阿片 *",
+      "en": "Opium",
+      "cas": "8008-60-4",
+      "status": "no_smiles",
+      "peaks": 0
+    },
+    {
+      "cn": "奥列巴文",
+      "en": "Oripavine",
+      "cas": "467-04-9",
+      "status": "ok",
+      "peaks": 9
+    },
+    {
+      "cn": "羟考酮 *",
+      "en": "Oxycodone",
+      "cas": "76-42-5",
+      "status": "ok",
+      "peaks": 10
+    },
+    {
+      "cn": "羟吗啡酮",
+      "en": "Oxymorphone",
+      "cas": "76-41-5",
+      "status": "ok",
+      "peaks": 10
+    },
+    {
+      "cn": "对氟芬太尼",
+      "en": "Para-fluorofentanyl",
+      "cas": "90736-23-3",
+      "status": "ok",
+      "peaks": 8
+    },
+    {
+      "cn": "哌替啶 *",
+      "en": "Pethidine",
+      "cas": "57-42-1",
+      "status": "ok",
+      "peaks": 6
+    },
+    {
+      "cn": "哌替啶中间体 A",
+      "en": "Pethidine Intermediate A",
+      "cas": "3627-62-1",
+      "status": "ok",
+      "peaks": 4
+    },
+    {
+      "cn": "哌替啶中间体 B",
+      "en": "Pethidine Intermediate B",
+      "cas": "77-17-8",
+      "status": "ok",
+      "peaks": 5
+    },
+    {
+      "cn": "哌替啶中间体 C",
+      "en": "Pethidine Intermediate C",
+      "cas": "3627-48-3",
+      "status": "ok",
+      "peaks": 5
+    },
+    {
+      "cn": "苯吗庚酮",
+      "en": "Phenadoxone",
+      "cas": "467-84-5",
+      "status": "ok",
+      "peaks": 7
+    },
+    {
+      "cn": "非那丙胺",
+      "en": "Phenampromide",
+      "cas": "129-83-9",
+      "status": "ok",
+      "peaks": 6
+    },
+    {
+      "cn": "非那佐辛",
+      "en": "Phenazocine",
+      "cas": "127-35-5",
+      "status": "ok",
+      "peaks": 10
+    },
+    {
+      "cn": "1 - 苯乙基 - 4 - 苯基 - 4 - 哌啶乙酸酯",
+      "en": "1-Phenethyl-4-phenyl-4-piperidinol acetate (ester)",
+      "cas": "64-52-8",
+      "status": "ok",
+      "peaks": 6
+    },
+    {
+      "cn": "非诺啡烷",
+      "en": "Phenomorphan",
+      "cas": "468-07-5",
+      "status": "ok",
+      "peaks": 9
+    },
+    {
+      "cn": "苯哌利定",
+      "en": "Phenoperidine",
+      "cas": "562-26-5",
+      "status": "ok",
+      "peaks": 8
+    },
+    {
+      "cn": "匹米诺定",
+      "en": "Piminodine",
+      "cas": "13495-09-5",
+      "status": "ok",
+      "peaks": 6
+    },
+    {
+      "cn": "哌腈米特",
+      "en": "Piritramide",
+      "cas": "302-41-0",
+      "status": "ok",
+      "peaks": 5
+    },
+    {
+      "cn": "普罗庚嗪",
+      "en": "Proheptazine",
+      "cas": "77-14-5",
+      "status": "ok",
+      "peaks": 7
+    },
+    {
+      "cn": "丙哌利定",
+      "en": "Properidine",
+      "cas": "561-76-2",
+      "status": "ok",
+      "peaks": 6
+    },
+    {
+      "cn": "消旋甲啡烷",
+      "en": "Racemethorphan",
+      "cas": "510-53-2",
+      "status": "ok",
+      "peaks": 9
+    },
+    {
+      "cn": "消旋吗拉胺",
+      "en": "Racemoramide",
+      "cas": "545-59-5",
+      "status": "ok",
+      "peaks": 7
+    },
+    {
+      "cn": "消旋啡烷",
+      "en": "Racemorphan",
+      "cas": "297-90-5",
+      "status": "ok",
+      "peaks": 9
+    },
+    {
+      "cn": "瑞芬太尼 *",
+      "en": "Remifentanil",
+      "cas": "132875-61-7",
+      "status": "ok",
+      "peaks": 7
+    },
+    {
+      "cn": "舒芬太尼 *",
+      "en": "Sufentanil",
+      "cas": "56030-54-7",
+      "status": "ok",
+      "peaks": 9
+    },
+    {
+      "cn": "醋氢可酮",
+      "en": "Thebacon",
+      "cas": "466-90-0",
+      "status": "ok",
+      "peaks": 12
+    },
+    {
+      "cn": "蒂巴因 *",
+      "en": "Thebaine",
+      "cas": "115-37-7",
+      "status": "ok",
+      "peaks": 9
+    },
+    {
+      "cn": "硫代芬太尼",
+      "en": "Thiofentanyl",
+      "cas": "1165-22-6",
+      "status": "ok",
+      "peaks": 9
+    },
+    {
+      "cn": "替利定",
+      "en": "Tilidine",
+      "cas": "20380-58-9",
+      "status": "ok",
+      "peaks": 8
+    },
+    {
+      "cn": "三甲利定",
+      "en": "Trimeperidine",
+      "cas": "64-39-1",
+      "status": "ok",
+      "peaks": 7
+    },
+    {
+      "cn": "醋氢可待因",
+      "en": "Acetyldihydrocodeine",
+      "cas": "3861-72-1",
+      "status": "ok",
+      "peaks": 13
+    },
+    {
+      "cn": "可待因 *",
+      "en": "Codeine",
+      "cas": "76-57-3",
+      "status": "ok",
+      "peaks": 12
+    },
+    {
+      "cn": "右丙氧芬 *",
+      "en": "Dextropropoxyphene",
+      "cas": "469-62-5",
+      "status": "ok",
+      "peaks": 7
+    },
+    {
+      "cn": "双氢可待因 *",
+      "en": "Dihydrocodeine",
+      "cas": "125-28-0",
+      "status": "ok",
+      "peaks": 13
+    },
+    {
+      "cn": "乙基吗啡 *",
+      "en": "Ethylmorphine",
+      "cas": "76-58-4",
+      "status": "ok",
+      "peaks": 13
+    },
+    {
+      "cn": "尼可待因",
+      "en": "Nicocodine",
+      "cas": "3688-66-2",
+      "status": "ok",
+      "peaks": 12
+    },
+    {
+      "cn": "烟氢可待因",
+      "en": "Nicodicodine",
+      "cas": "808-24-2",
+      "status": "ok",
+      "peaks": 13
+    },
+    {
+      "cn": "去甲可待因",
+      "en": "Norcodeine",
+      "cas": "467-15-2",
+      "status": "ok",
+      "peaks": 12
+    },
+    {
+      "cn": "福尔可定 *",
+      "en": "Pholcodine",
+      "cas": "509-67-1",
+      "status": "ok",
+      "peaks": 13
+    },
+    {
+      "cn": "丙吡兰",
+      "en": "Propiram",
+      "cas": "15686-91-6",
+      "status": "ok",
+      "peaks": 7
+    },
+    {
+      "cn": "布桂嗪 *",
+      "en": "Bucinnazine",
+      "cas": "",
+      "status": "ok",
+      "peaks": 6
+    },
+    {
+      "cn": "罂粟壳 *",
+      "en": "Poppy Shell",
+      "cas": "",
+      "status": "no_smiles",
+      "peaks": 0
+    },
+    {
+      "cn": "奥赛利定",
+      "en": "Oliceridine",
+      "cas": "",
+      "status": "ok",
+      "peaks": 11
+    },
+    {
+      "cn": "泰吉利定",
+      "en": "Tegileridine",
+      "cas": "",
+      "status": "ok",
+      "peaks": 11
+    }
+  ]
+}

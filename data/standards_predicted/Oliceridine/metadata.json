@@ -1,0 +1,9 @@
+{
+  "cn_name": "奥赛利定",
+  "en_name": "Oliceridine",
+  "cas": "",
+  "display_name": "奥赛利定 | Oliceridine",
+  "smiles": "COC1=C(SC=C1)CNCC[C@]2(CCOC3(C2)CCCC3)C4=CC=CC=N4",
+  "n_peaks": 11,
+  "solvent": "CDCl3"
+}

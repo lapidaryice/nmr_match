@@ -1,0 +1,9 @@
+{
+  "cn_name": "可多克辛",
+  "en_name": "Codoxime",
+  "cas": "7125-76-0",
+  "display_name": "可多克辛 | Codoxime | CAS 7125-76-0",
+  "smiles": "CN1CC[C@]23[C@@H]4[C@H]1CC5=C2C(=C(C=C5)OC)O[C@H]3C(=NOCC(=O)O)CC4",
+  "n_peaks": 12,
+  "solvent": "CDCl3"
+}

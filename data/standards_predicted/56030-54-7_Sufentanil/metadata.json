@@ -1,0 +1,9 @@
+{
+  "cn_name": "舒芬太尼 *",
+  "en_name": "Sufentanil",
+  "cas": "56030-54-7",
+  "display_name": "舒芬太尼 * | Sufentanil | CAS 56030-54-7",
+  "smiles": "CCC(=O)N(C1=CC=CC=C1)C2(CCN(CC2)CCC3=CC=CS3)COC",
+  "n_peaks": 9,
+  "solvent": "CDCl3"
+}

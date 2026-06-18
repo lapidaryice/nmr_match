@@ -1,0 +1,16 @@
+Compound: 125-23-5_Morphine_Methobromide
+Solvent: CDCl3
+Predicted peaks: 11
+   Shift    Int  Mult           J(Hz)  Assignment
+------------------------------------------------------------
+   7.296   0.33  d                7.0  CH
+   5.601   0.33  dd          8.0, 5.0  CH
+   5.500   0.33  s(br)              -  OH
+   4.500   0.17  dt      8.0, 5.0, 5.0  CH
+   4.203   0.17  dt      8.0, 5.0, 5.0  CH
+   3.303   0.33  d                7.0  CH
+   2.798   0.33  t           7.0, 7.0  CH
+   2.702   0.17  dd          8.0, 5.0  CH
+   2.497   0.17  s(br)              -  OH
+   2.397   1.00  s                  -  CH
+   2.296   0.33  t           7.0, 7.0  CH

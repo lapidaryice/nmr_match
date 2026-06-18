@@ -1,0 +1,11 @@
+Compound: 469-81-8_Morpheridine
+Solvent: CDCl3
+Predicted peaks: 6
+   Shift    Int  Mult           J(Hz)  Assignment
+------------------------------------------------------------
+   7.298   0.62  dd          8.0, 5.0  CH
+   3.800   0.75  q       7.0, 7.0, 7.0  CH
+   3.104   0.50  t           7.0, 7.0  CH
+   2.798   1.00  t           7.0, 7.0  CH
+   2.302   0.50  t           7.0, 7.0  CH
+   1.196   0.38  t           7.0, 7.0  CH

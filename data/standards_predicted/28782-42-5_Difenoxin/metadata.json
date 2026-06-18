@@ -1,0 +1,9 @@
+{
+  "cn_name": "地芬诺辛",
+  "en_name": "Difenoxin",
+  "cas": "28782-42-5",
+  "display_name": "地芬诺辛 | Difenoxin | CAS 28782-42-5",
+  "smiles": "C1CN(CCC1(C2=CC=CC=C2)C(=O)O)CCC(C#N)(C3=CC=CC=C3)C4=CC=CC=C4",
+  "n_peaks": 5,
+  "solvent": "CDCl3"
+}

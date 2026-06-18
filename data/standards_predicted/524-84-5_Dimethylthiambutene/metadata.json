@@ -1,0 +1,9 @@
+{
+  "cn_name": "二甲噻丁",
+  "en_name": "Dimethylthiambutene",
+  "cas": "524-84-5",
+  "display_name": "二甲噻丁 | Dimethylthiambutene | CAS 524-84-5",
+  "smiles": "CC(C=C(C1=CC=CS1)C2=CC=CS2)N(C)C",
+  "n_peaks": 6,
+  "solvent": "CDCl3"
+}

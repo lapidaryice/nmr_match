@@ -1,0 +1,9 @@
+{
+  "cn_name": "丙哌利定",
+  "en_name": "Properidine",
+  "cas": "561-76-2",
+  "display_name": "丙哌利定 | Properidine | CAS 561-76-2",
+  "smiles": "CC(C)OC(=O)C1(CCN(CC1)C)C2=CC=CC=C2",
+  "n_peaks": 6,
+  "solvent": "CDCl3"
+}

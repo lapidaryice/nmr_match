@@ -1,0 +1,9 @@
+{
+  "cn_name": "福尔可定 *",
+  "en_name": "Pholcodine",
+  "cas": "509-67-1",
+  "display_name": "福尔可定 * | Pholcodine | CAS 509-67-1",
+  "smiles": "CN1CC[C@]23[C@@H]4[C@H]1CC5=C2C(=C(C=C5)OCCN6CCOCC6)O[C@H]3[C@H](C=C4)O",
+  "n_peaks": 13,
+  "solvent": "CDCl3"
+}

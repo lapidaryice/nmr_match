@@ -1,0 +1,9 @@
+Compound: 3627-62-1_Pethidine_Intermediate_A
+Solvent: CDCl3
+Predicted peaks: 4
+   Shift    Int  Mult           J(Hz)  Assignment
+------------------------------------------------------------
+   7.301   1.00  dd          8.0, 5.0  CH
+   2.793   0.80  t           7.0, 7.0  CH
+   2.401   0.60  s                  -  CH
+   2.301   0.80  t           7.0, 7.0  CH

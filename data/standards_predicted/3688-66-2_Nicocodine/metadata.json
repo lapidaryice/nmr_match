@@ -1,0 +1,9 @@
+{
+  "cn_name": "尼可待因",
+  "en_name": "Nicocodine",
+  "cas": "3688-66-2",
+  "display_name": "尼可待因 | Nicocodine | CAS 3688-66-2",
+  "smiles": "CN1CC[C@]23[C@@H]4[C@H]1CC5=C2C(=C(C=C5)OC)O[C@H]3[C@H](C=C4)OC(=O)C6=CN=CC=C6",
+  "n_peaks": 12,
+  "solvent": "CDCl3"
+}

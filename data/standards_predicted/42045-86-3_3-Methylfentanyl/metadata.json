@@ -1,0 +1,9 @@
+{
+  "cn_name": "3 - 甲基芬太尼",
+  "en_name": "3-Methylfentanyl",
+  "cas": "42045-86-3",
+  "display_name": "3 - 甲基芬太尼 | 3-Methylfentanyl | CAS 42045-86-3",
+  "smiles": "CCC(=O)N(C1CCN(CC1C)CCC2=CC=CC=C2)C3=CC=CC=C3",
+  "n_peaks": 9,
+  "solvent": "CDCl3"
+}

@@ -1,0 +1,9 @@
+{
+  "cn_name": "瑞芬太尼 *",
+  "en_name": "Remifentanil",
+  "cas": "132875-61-7",
+  "display_name": "瑞芬太尼 * | Remifentanil | CAS 132875-61-7",
+  "smiles": "CCC(=O)N(C1=CC=CC=C1)C2(CCN(CC2)CCC(=O)OC)C(=O)OC",
+  "n_peaks": 7,
+  "solvent": "CDCl3"
+}

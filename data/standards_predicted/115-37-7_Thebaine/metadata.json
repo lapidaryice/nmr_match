@@ -1,0 +1,9 @@
+{
+  "cn_name": "蒂巴因 *",
+  "en_name": "Thebaine",
+  "cas": "115-37-7",
+  "display_name": "蒂巴因 * | Thebaine | CAS 115-37-7",
+  "smiles": "CN1CC[C@]23[C@@H]4C(=CC=C2[C@H]1CC5=C3C(=C(C=C5)OC)O4)OC",
+  "n_peaks": 9,
+  "solvent": "CDCl3"
+}

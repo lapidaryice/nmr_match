@@ -1,0 +1,9 @@
+{
+  "cn_name": "消旋啡烷",
+  "en_name": "Racemorphan",
+  "cas": "297-90-5",
+  "display_name": "消旋啡烷 | Racemorphan | CAS 297-90-5",
+  "smiles": "CN1CCC23CCCCC2C1CC4=C3C=C(C=C4)O",
+  "n_peaks": 9,
+  "solvent": "CDCl3"
+}

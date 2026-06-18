@@ -1,0 +1,9 @@
+{
+  "cn_name": "丙吡兰",
+  "en_name": "Propiram",
+  "cas": "15686-91-6",
+  "display_name": "丙吡兰 | Propiram | CAS 15686-91-6",
+  "smiles": "CCC(=O)N(C1=CC=CC=N1)C(C)CN2CCCCC2",
+  "n_peaks": 7,
+  "solvent": "CDCl3"
+}

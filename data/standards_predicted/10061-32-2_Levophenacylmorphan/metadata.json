@@ -1,0 +1,9 @@
+{
+  "cn_name": "左芬啡烷",
+  "en_name": "Levophenacylmorphan",
+  "cas": "10061-32-2",
+  "display_name": "左芬啡烷 | Levophenacylmorphan | CAS 10061-32-2",
+  "smiles": "C1CC[C@@]23CCN([C@@H]([C@@H]2C1)CC4=C3C=C(C=C4)O)CC(=O)C5=CC=CC=C5",
+  "n_peaks": 9,
+  "solvent": "CDCl3"
+}
