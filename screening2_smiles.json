@@ -1,0 +1,82 @@
+{
+  "1009-14-9": {
+    "smiles": "CCCCC(=O)C1=CC=CC=C1",
+    "formula": "C11H14O"
+  },
+  "1255-49-8": {
+    "smiles": "C[C@]12CC[C@H]3[C@H]([C@@H]1CC[C@@H]2OC(=O)CCC4=CC=CC=C4)CCC5=CC(=O)CC[C@]35C",
+    "formula": "C28H36O3"
+  },
+  "226-177-3": {
+    "smiles": "",
+    "formula": ""
+  },
+  "2627-86-3": {
+    "smiles": "C[C@@H](C1=CC=CC=C1)N",
+    "formula": "C8H11N"
+  },
+  "288-055-25": {
+    "smiles": "",
+    "formula": ""
+  },
+  "2886-65-9": {
+    "smiles": "C1C(=O)NC2=C(C=C(C=C2)Cl)C(=N1)C3=CC=CC=C3F",
+    "formula": "C15H10ClFN2O"
+  },
+  "2958-36-3": {
+    "smiles": "C1=CC=C(C(=C1)C(=O)C2=C(C=CC(=C2)Cl)N)Cl",
+    "formula": "C13H9Cl2NO"
+  },
+  "301-038-03": {
+    "smiles": "",
+    "formula": ""
+  },
+  "3182-95-4": {
+    "smiles": "C1=CC=C(C=C1)C[C@@H](CO)N",
+    "formula": "C9H13NO"
+  },
+  "3593-85-9": {
+    "smiles": "CCC(=O)O[C@H]1CC[C@@]2([C@H]3CC[C@]4([C@H]([C@@H]3CC=C2C1)CC[C@]4(C)OC(=O)CC)C)C",
+    "formula": "C26H40O4"
+  },
+  "3610-36-4": {
+    "smiles": "COC1=CC2=C(C=C1)C(=CN2)CCN",
+    "formula": "C11H14N2O"
+  },
+  "3764-87-2": {
+    "smiles": "C[C@@H]1CC2=CC(=O)CC[C@@H]2[C@@H]3[C@@H]1[C@@H]4CC[C@@H]([C@]4(CC3)C)O",
+    "formula": "C19H28O2"
+  },
+  "3886-69-9": {
+    "smiles": "C[C@H](C1=CC=CC=C1)N",
+    "formula": "C8H11N"
+  },
+  "4433-77-6": {
+    "smiles": "CC(=O)C(C1=CC=CC=C1)C(=O)N",
+    "formula": "C10H11NO2"
+  },
+  "4584-49-0": {
+    "smiles": "CC(CN(C)C)Cl.Cl",
+    "formula": "C5H13Cl2N"
+  },
+  "459-03-0": {
+    "smiles": "CC(=O)CC1=CC=C(C=C1)F",
+    "formula": "C9H9FO"
+  },
+  "472-61-145": {
+    "smiles": "",
+    "formula": ""
+  },
+  "571-44-8": {
+    "smiles": "C[C@]12CC[C@@H](C=C1CC[C@@H]3[C@@H]2CC[C@]4([C@H]3CCC4=O)C)O",
+    "formula": "C19H28O2"
+  },
+  "5721-91-5": {
+    "smiles": "CCCCCCCCCC(=O)O[C@H]1CC[C@@H]2[C@@]1(CC[C@H]3[C@H]2CCC4=CC(=O)CC[C@]34C)C",
+    "formula": "C29H46O3"
+  },
+  "6186-22-7": {
+    "smiles": "CC(=O)CC1=CC=C(C=C1)Br",
+    "formula": "C9H9BrO"
+  }
+}

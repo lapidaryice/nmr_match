@@ -1,55 +1,11 @@
 """JCAMP-DX format writer.
 
-Generates .jdx files compatible with the existing JCAMPDXReader, so
-synthetically-generated spectra can be fed through the same pipeline
-as exported MestReNova / TopSpin data.
+Generates .jdx files compatible with the existing JCAMPDXReader (nmrglue).
+Uses the standard (X++(Y..Y)) format: X values are uniformly spaced, only
+Y values are listed sequentially.
 """
 
 import numpy as np
-
-
-def _compress_yvalues(y: np.ndarray) -> str:
-    """PAC-encoded Y-values: differences from previous, encoded as ASCII digits.
-
-    Uses the SQZ+DIFFDUPLICATE scheme common in JCAMP-DX 5.x / 6.x:
-    - First value is the actual Y[0]
-    - Remaining values are PAC-encoded deltas with SQZ digits
-    """
-    lines = []
-    # Header with checksum
-    lines.append(f"##FIRSTY={y[0]:.6f}")
-
-    # Encode data in chunks for readability
-    chunk_size = 8
-    encoded = _encode_pac(y)
-
-    for i in range(0, len(encoded), 64):
-        lines.append(encoded[i : i + 64])
-
-    return "\n".join(lines)
-
-
-def _encode_pac(y: np.ndarray) -> str:
-    """Encode y-array as PAC (Packed Ascii Codes) with SQZ/difference."""
-    # SQZ digits:  @ A B C D E F G H I  (0 to 9)
-    # representing -0 to -9, then 0 to +9 in DIFF encoding
-    sqz_table = "@ABCDEFGHI"
-
-    parts = []
-    # First value: use AFFN (free-format numeric)
-    parts.append(f"{y[0]:.4f}")
-
-    for i in range(1, len(y)):
-        diff = y[i] - y[i - 1]
-        # Clamp diff to -4..+4 for SQZ encoding
-        idx = max(-4, min(4, round(diff * 100)))
-        if idx < 0:
-            sqz_char = sqz_table[-idx]  # negative mapping
-        else:
-            sqz_char = sqz_table[idx] if idx < 10 else "I"
-        parts.append(sqz_char)
-
-    return "".join(parts)
 
 
 def write_jcampdx(
@@ -62,18 +18,19 @@ def write_jcampdx(
     solvent: str = "CDCl3",
     origin: str = "nmr_match predicted",
 ) -> None:
-    """Write a JCAMP-DX 5.00 file with fixed-format (AFFN) XYDATA.
+    """Write a JCAMP-DX 5.00 file in (X++(Y..Y)) format.
 
-    Uses AFFN (free-format numeric) encoding to avoid PAC compatibility
-    issues with different JCAMP-DX readers.
+    Only Y-values are written; X is defined by FIRSTX, LASTX, NPOINTS.
+    This format is correctly parsed by nmrglue.fileio.jcampdx.read().
     """
     npoints = len(real_data)
     firstx = float(ppm_scale[0])
     lastx = float(ppm_scale[-1])
 
-    # Build Y factor for scaling
-    ymax = max(abs(float(real_data.max())), abs(float(real_data.min())), 1.0)
+    # Scale factor: keep y values in a reasonable ASCII range
+    y = real_data.astype(np.float64)
     yfactor = 1.0
+    ymax = max(abs(y.max()), abs(y.min()), 1e-12)
     if ymax > 1e6:
         yfactor = 1e-6
     elif ymax > 1e3:
@@ -86,26 +43,29 @@ def write_jcampdx(
     lines.append("##DATA CLASS=XYDATA")
     lines.append("##ORIGIN=" + origin)
     lines.append("##OWNER=nmr_match")
-    lines.append(f"##.OBSERVEFREQUENCY={obs_freq}")
+    lines.append(f"##.OBSERVEFREQUENCY={obs_freq:.2f}")
     lines.append(f"##.OBSERVENUCLEUS={nucleus}")
     lines.append(f"##SOLVENTNAME={solvent}")
     lines.append("##XUNITS=PPM")
     lines.append("##YUNITS=ARBITRARY UNITS")
     lines.append(f"##FIRSTX={firstx:.6f}")
     lines.append(f"##LASTX={lastx:.6f}")
-    lines.append(f"##NPOINTS={npoints}")
+    lines.append(f"##XFACTOR=1.0")
     lines.append(f"##YFACTOR={yfactor:.6f}")
+    lines.append(f"##NPOINTS={npoints}")
     lines.append("##XYDATA=(X++(Y..Y))")
 
-    # Write data: (X, Y) pairs, 4 pairs per line
-    y_scaled = real_data * yfactor
-    for i in range(0, npoints, 4):
-        chunk = []
-        for j in range(i, min(i + 4, npoints)):
-            chunk.append(f"{ppm_scale[j]:.6f}, {y_scaled[j]:.6f}")
-        lines.append("  " + "  ".join(chunk))
+    # Write Y values only (X is linearly interpolated from FIRSTX to LASTX)
+    y_scaled = y * yfactor
+    # 5 values per line, free-format numeric
+    vals_per_line = 5
+    for i in range(0, npoints, vals_per_line):
+        chunk = y_scaled[i : i + vals_per_line]
+        line = " ".join(f"{v:.6f}" for v in chunk)
+        lines.append(line)
 
     lines.append("##END=")
+    lines.append("")
 
     with open(path, "w", encoding="utf-8") as f:
-        f.write("\n".join(lines) + "\n")
+        f.write("\n".join(lines))

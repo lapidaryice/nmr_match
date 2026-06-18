@@ -29,6 +29,13 @@ from nmr_match.prediction.shift_predictor import ShiftPredictor, PredictedPeak
 from nmr_match.prediction.spectrum_synth import SpectrumSynthesizer
 from nmr_match.io.jcampdx_writer import write_jcampdx
 
+# LLM predictor (optional — requires Anthropic SDK or OpenAI SDK + API key)
+try:
+    from nmr_match.prediction.llm_predictor import LLMPredictor
+    HAS_LLM = True
+except ImportError:
+    HAS_LLM = False
+
 
 # ---------------------------------------------------------------------------
 # PubChem SMILES lookup
@@ -155,6 +162,10 @@ def build_predicted_library(
     solvent: str = "CDCl3",
     skip_existing: bool = True,
     dry_run: bool = False,
+    predictor_type: str = "rdkit",
+    api_key: str = "",
+    claude_model: str = "",
+    api_base_url: str = "",
 ) -> dict:
     """Main pipeline: predict spectra for all compounds and build library.
 
@@ -166,6 +177,9 @@ def build_predicted_library(
         solvent: Default solvent for prediction.
         skip_existing: Skip compounds that already have JDX files.
         dry_run: If True, only predict and write JDX, don't build library.
+        predictor_type: "rdkit" for empirical or "claude" for Claude API.
+        api_key: Anthropic API key (required for predictor_type="claude").
+        claude_model: Claude model ID to use.
 
     Returns:
         Dict with stats: total, ok, no_smiles, no_peaks, errors.
@@ -173,7 +187,37 @@ def build_predicted_library(
     with open(compounds_json, "r", encoding="utf-8") as f:
         compounds = json.load(f)
 
-    predictor = ShiftPredictor(obs_freq=obs_freq)
+    # Initialize predictor
+    if predictor_type != "rdkit":
+        if not HAS_LLM:
+            print("ERROR: LLM predictor requires openai or anthropic SDK.")
+            print("  For Claude:  pip install anthropic")
+            print("  For others:  pip install openai")
+            sys.exit(1)
+        if not api_key:
+            # Try to auto-detect from environment
+            for env_var in ["ANTHROPIC_API_KEY", "OPENAI_API_KEY", "DEEPSEEK_API_KEY",
+                          "ZHIPU_API_KEY", "MOONSHOT_API_KEY", "DASHSCOPE_API_KEY"]:
+                api_key = os.environ.get(env_var, "")
+                if api_key:
+                    break
+        if not api_key:
+            print("ERROR: LLM predictor requires an API key.")
+            print("  Set one of: ANTHROPIC_API_KEY, OPENAI_API_KEY, DEEPSEEK_API_KEY, etc.")
+            print("  Or use --api-key to pass it directly.")
+            sys.exit(1)
+        predictor = LLMPredictor(
+            provider=predictor_type,
+            api_key=api_key,
+            model=claude_model,
+            base_url=api_base_url,
+            obs_freq=obs_freq,
+            solvent=solvent,
+        )
+        print(f"Using {predictor_type} API predictor (model: {predictor.model}, solvent: {solvent})")
+    else:
+        predictor = ShiftPredictor(obs_freq=obs_freq)
+        print(f"Using RDKit empirical predictor (solvent: {solvent})")
 
     stats = {"total": len(compounds), "ok": 0, "no_smiles": 0,
              "no_peaks": 0, "errors": 0, "details": []}
@@ -319,6 +363,16 @@ if __name__ == "__main__":
                     help="Don't skip existing entries")
     ap.add_argument("--dry-run", action="store_true",
                     help="Only predict, don't write files or build library")
+    ap.add_argument("--predictor", choices=["rdkit", "claude", "openai", "deepseek",
+                                             "zhipu", "moonshot", "qwen", "custom"],
+                    default="rdkit",
+                    help="rdkit, claude, openai, deepseek, zhipu, moonshot, qwen, custom")
+    ap.add_argument("--api-key", default="",
+                    help="API key (or set provider-specific env var)")
+    ap.add_argument("--claude-model", default="",
+                    help="Model name override (uses provider default if empty)")
+    ap.add_argument("--api-base-url", default="",
+                    help="Custom base URL for OpenAI-compatible endpoints")
     args = ap.parse_args()
 
     project_root = Path(__file__).resolve().parent.parent
@@ -340,6 +394,10 @@ if __name__ == "__main__":
         solvent=args.solvent,
         skip_existing=not args.no_skip,
         dry_run=args.dry_run,
+        predictor_type=args.predictor,
+        api_key=args.api_key,
+        claude_model=args.claude_model,
+        api_base_url=args.api_base_url,
     )
 
     # Save detailed results

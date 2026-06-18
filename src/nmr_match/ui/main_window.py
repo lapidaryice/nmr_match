@@ -219,8 +219,8 @@ class MainWindow(QMainWindow):
     def _on_sample_done(self, name: str, results: list,
                          ppm_scale=None, spec_data=None):
         """Show each matched sample in the table as it completes."""
-        # Only show high-confidence matches
-        hi_matches = [r for r in results if r.composite_score >= 0.80]
+        # Show matches above threshold (lowered for predicted libraries)
+        hi_matches = [r for r in results if r.composite_score >= 0.40]
         if not hi_matches:
             self._status_label.setText(f"完成: {name} — 无高置信度匹配")
             return
